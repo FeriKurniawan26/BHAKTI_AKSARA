@@ -1,0 +1,621 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ article.title }} | BHAKTI AKSARA</title>
+
+    <meta name="description" content="{{ article.content|striptags|truncatewords:25 }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102542;
+            --navy-light: #193858;
+            --gold: #c5a45b;
+            --cream: #f7f6f1;
+            --white: #ffffff;
+            --text: #26364a;
+            --muted: #8993a1;
+            --border: #e8e8e4;
+            --green: #23845b;
+            --red: #c44b4b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 4px;
+        }
+
+        .brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            color: #d6c28e;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .nav-actions a {
+            transition: color .2s ease;
+        }
+
+        .nav-actions a:hover {
+            color: var(--gold);
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            border: 1px solid rgba(255,255,255,.35);
+            background: transparent;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .2s ease;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 45px auto;
+            padding: 0 24px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .breadcrumb a {
+            color: var(--navy);
+            transition: color .2s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .article-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(16,37,66,.04);
+        }
+
+        .article-header {
+            padding: 35px 40px 25px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #f8f1df;
+            color: #98752f;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            line-height: 1.35;
+            color: var(--navy);
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 17px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .article-meta strong {
+            color: var(--text);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status.published {
+            color: var(--green);
+            background: #e9f5ee;
+        }
+
+        .status.draft {
+            color: #9b762b;
+            background: #f8f1df;
+        }
+
+        .article-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 680px;
+            object-fit: contain;
+            object-position: center;
+            background: #f0f0ed;
+        }
+
+        .no-image {
+            padding: 65px 20px;
+            background: #f3f2ed;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .article-content {
+            padding: 35px 40px 45px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #465467;
+            overflow-wrap: anywhere;
+        }
+
+        .article-content p {
+            margin: 0 0 18px;
+        }
+
+        .article-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .article-footer {
+            border-top: 1px solid var(--border);
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .update-info {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .2s ease;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-light);
+        }
+
+        .btn-secondary {
+            background: #eeeae0;
+            color: var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: #e2dac7;
+        }
+
+        .btn-danger {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .btn-danger:hover {
+            background: #fbdede;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 9px;
+            font-size: 13px;
+            background: #eaf6ef;
+            color: var(--green);
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                margin-top: 30px;
+                padding: 0 15px;
+            }
+
+            .article-header {
+                padding: 25px 22px;
+            }
+
+            .article-content {
+                padding: 25px 22px 30px;
+                font-size: 14px;
+            }
+
+            .article-image {
+                max-height: none;
+            }
+
+            .article-footer {
+                padding: 20px 22px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .nav-actions {
+                gap: 12px;
+                font-size: 12px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="{% url 'core:home' %}" class="brand">
+        <img
+            src="{% static 'images/LOGO_KARTAR.png' %}"
+            alt="Logo BHAKTI AKSARA"
+        >
+
+        <div>
+            <h2>BHAKTI AKSARA</h2>
+            <small>BERSAMA MENGABDI DAN BERKARYA</small>
+        </div>
+    </a>
+
+    <div class="nav-actions">
+
+        <a href="{% url 'core:home' %}#berita">
+            Berita
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'accounts:dashboard' %}">
+                Dashboard
+            </a>
+
+            <form
+                method="POST"
+                action="{% url 'accounts:logout' %}"
+                class="logout-form"
+            >
+                {% csrf_token %}
+
+                <button type="submit" class="logout-btn">
+                    Keluar
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'accounts:login' %}">
+                Login
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+<!-- KONTEN ARTIKEL -->
+<main class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+
+        <a href="{% url 'core:home' %}">
+            Beranda
+        </a>
+
+        /
+
+        <a href="{% url 'core:home' %}#berita">
+            Berita dan Cerita
+        </a>
+
+        /
+
+        Detail Artikel
+
+    </div>
+
+
+    <!-- PESAN NOTIFIKASI -->
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ARTIKEL -->
+    <article class="article-card">
+
+        <!-- HEADER ARTIKEL -->
+        <header class="article-header">
+
+            <div class="eyebrow">
+                BHAKTI AKSARA · ARTIKEL
+            </div>
+
+            <span class="category">
+                {{ article.category.name }}
+            </span>
+
+            <h1>
+                {{ article.title }}
+            </h1>
+
+            <div class="article-meta">
+
+                <span>
+                    Penulis:
+                    <strong>
+                        {{ article.author.get_full_name|default:article.author.username }}
+                    </strong>
+                </span>
+
+                <span>
+                    Dibuat:
+                    <strong>
+                        {{ article.created_at|date:"d F Y" }}
+                    </strong>
+                </span>
+
+                <span>
+                    Diperbarui:
+                    <strong>
+                        {{ article.updated_at|date:"d F Y" }}
+                    </strong>
+                </span>
+
+                {% if user.is_authenticated and user.is_staff or user.is_superuser %}
+
+                    <span>
+                        {% if article.status == "published" %}
+                            <span class="status published">
+                                Published
+                            </span>
+                        {% else %}
+                            <span class="status draft">
+                                Draft
+                            </span>
+                        {% endif %}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </header>
+
+
+        <!-- GAMBAR ARTIKEL -->
+        {% if article.image %}
+
+            <img
+                src="{{ article.image.url }}"
+                alt="{{ article.title }}"
+                class="article-image"
+            >
+
+        {% else %}
+
+            <div class="no-image">
+                Tidak ada gambar sampul untuk artikel ini.
+            </div>
+
+        {% endif %}
+
+
+        <!-- ISI ARTIKEL -->
+        <div class="article-content">
+            {{ article.content|linebreaks }}
+        </div>
+
+
+        <!-- FOOTER ARTIKEL -->
+        <footer class="article-footer">
+
+            <div class="update-info">
+                Karang Taruna BHAKTI AKSARA<br>
+                Bersama Mengabdi, Berkarya, dan Peduli.
+            </div>
+
+            <div class="actions">
+
+                <!-- KEMBALI KE BERITA -->
+                <a
+                    href="{% url 'core:home' %}#berita"
+                    class="btn btn-secondary"
+                >
+                    ← Kembali ke Berita
+                </a>
+
+
+                <!-- TOMBOL ADMIN / PEMILIK ARTIKEL -->
+                {% if user.is_authenticated %}
+
+                    {% if article.author == user or user.is_staff or user.is_superuser %}
+
+                        <a
+                            href="{% url 'articles:update' article.slug %}"
+                            class="btn btn-primary"
+                        >
+                            Edit Artikel
+                        </a>
+
+                        <a
+                            href="{% url 'articles:delete' article.slug %}"
+                            class="btn btn-danger"
+                        >
+                            Hapus Artikel
+                        </a>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+        </footer>
+
+    </article>
+
+</main>
+
+
+<!-- FOOTER WEBSITE -->
+<footer class="footer">
+
+    © {% now "Y" %} Karang Taruna BHAKTI AKSARA.
+
+    Bersama Mengabdi, Berkarya, dan Peduli.
+
+</footer>
+
+</body>
+</html>

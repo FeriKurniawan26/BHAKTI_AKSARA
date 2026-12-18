@@ -1,0 +1,479 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hapus Artikel | BHAKTI AKSARA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102542;
+            --navy-light: #193858;
+            --gold: #c5a45b;
+            --cream: #f7f6f1;
+            --white: #ffffff;
+            --text: #26364a;
+            --muted: #8993a1;
+            --border: #e8e8e4;
+            --red: #c44b4b;
+            --red-light: #fff0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 4px;
+        }
+
+        .brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            color: #d6c28e;
+            letter-spacing: 1px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .nav-actions a:hover {
+            color: var(--gold);
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            border: 1px solid rgba(255,255,255,.35);
+            background: transparent;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .2s ease;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .container {
+            flex: 1;
+            width: 100%;
+            max-width: 760px;
+            margin: 65px auto;
+            padding: 0 24px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .confirm-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 45px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(16,37,66,.04);
+        }
+
+        .warning-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 23px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--red-light);
+            color: var(--red);
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 470px;
+            margin: 0 auto 25px;
+        }
+
+        .article-info {
+            background: #fafaf8;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .article-info small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 7px;
+        }
+
+        .article-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: var(--navy);
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .warning-note {
+            background: #fff8e9;
+            border-left: 3px solid var(--gold);
+            padding: 13px 15px;
+            text-align: left;
+            border-radius: 5px;
+            color: #80652e;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 27px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .2s ease;
+        }
+
+        .btn-secondary {
+            background: #eeeae0;
+            color: var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: #e2dac7;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #a93838;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .container {
+                margin: 35px auto;
+                padding: 0 15px;
+            }
+
+            .confirm-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .actions .btn,
+            .actions form {
+                width: 100%;
+            }
+
+            .actions form button {
+                width: 100%;
+            }
+
+            .nav-actions {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <!-- LOGO DAN BERANDA -->
+    <a href="{% url 'core:home' %}" class="brand">
+
+        <img
+            src="{% static 'images/LOGO_KARTAR.png' %}"
+            alt="Logo BHAKTI AKSARA"
+        >
+
+        <div>
+            <h2>BHAKTI AKSARA</h2>
+            <small>ARTICLE MANAGEMENT</small>
+        </div>
+
+    </a>
+
+    <!-- NAVIGASI -->
+    <div class="nav-actions">
+
+        <a href="{% url 'accounts:dashboard' %}">
+            Dashboard
+        </a>
+
+        <form
+            method="POST"
+            action="{% url 'accounts:logout' %}"
+            class="logout-form"
+        >
+            {% csrf_token %}
+
+            <button type="submit" class="logout-btn">
+                Keluar
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+
+<!-- KONTEN UTAMA -->
+<main class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+
+        <a href="{% url 'accounts:dashboard' %}">
+            Dashboard
+        </a>
+
+        /
+
+        <a href="{% url 'articles:list' %}">
+            Kelola Artikel
+        </a>
+
+        /
+
+        Hapus Artikel
+
+    </div>
+
+
+    <!-- KARTU KONFIRMASI -->
+    <section class="confirm-card">
+
+        <div class="warning-icon">
+            !
+        </div>
+
+        <div class="eyebrow">
+            KONFIRMASI PENGHAPUSAN
+        </div>
+
+        <h1>
+            Hapus Artikel Ini?
+        </h1>
+
+        <p class="description">
+            Apakah Anda yakin ingin menghapus artikel berikut?
+            Tindakan ini tidak dapat dibatalkan setelah dikonfirmasi.
+        </p>
+
+
+        <!-- INFORMASI ARTIKEL -->
+        <div class="article-info">
+
+            <small>
+                ARTIKEL YANG AKAN DIHAPUS
+            </small>
+
+            <h2>
+                {{ article.title }}
+            </h2>
+
+            <div class="article-meta">
+
+                <span>
+                    Kategori: {{ article.category.name }}
+                </span>
+
+                <span>
+                    Penulis: {{ article.author.username }}
+                </span>
+
+                <span>
+                    {{ article.created_at|date:"d M Y" }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERINGATAN -->
+        <div class="warning-note">
+
+            <strong>Perhatian:</strong>
+
+            Artikel yang dihapus tidak dapat dipulihkan melalui
+            halaman ini. Pastikan Anda sudah memilih artikel yang benar.
+
+        </div>
+
+
+        <!-- TOMBOL AKSI -->
+        <div class="actions">
+
+            <!-- BATALKAN PENGHAPUSAN -->
+            <a
+                href="{% url 'articles:list' %}"
+                class="btn btn-secondary"
+            >
+                Batalkan
+            </a>
+
+
+            <!-- KONFIRMASI HAPUS -->
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                >
+                    Ya, Hapus Artikel
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    © {% now "Y" %} Karang Taruna BHAKTI AKSARA.
+
+    Bersama Mengabdi, Berkarya, dan Peduli.
+
+</footer>
+
+</body>
+</html>

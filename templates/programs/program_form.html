@@ -1,0 +1,900 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | BHAKTI AKSARA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102542;
+            --navy-light: #193858;
+            --gold: #c5a45b;
+            --cream: #f7f6f1;
+            --white: #ffffff;
+            --text: #26364a;
+            --muted: #8993a1;
+            --border: #e8e8e4;
+            --red: #c44b4b;
+            --green: #23865b;
+            --shadow: 0 10px 35px rgba(16,37,66,.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 4px;
+        }
+
+        .brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+        }
+
+        .brand small {
+            display: block;
+            color: #d6c28e;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        .nav-actions form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.4);
+            color: white;
+            border-radius: 7px;
+            padding: 9px 15px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .2s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 42px auto;
+            padding: 0 22px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 29px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-intro {
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+        .form-intro p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .required-info {
+            color: var(--red);
+            font-size: 10px;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: var(--red);
+            margin-left: 3px;
+        }
+
+        .optional {
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .form-control,
+        .form-select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197,164,91,.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 145px;
+            line-height: 1.7;
+        }
+
+        input[type="file"].form-control {
+            padding: 10px;
+        }
+
+        .help-text {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 7px;
+            line-height: 1.7;
+        }
+
+        .error-list {
+            list-style: none;
+            margin-top: 8px;
+            color: var(--red);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .field-error {
+            border-color: var(--red) !important;
+        }
+
+        .non-field-errors {
+            background: #fff0f0;
+            color: var(--red);
+            border-radius: 7px;
+            padding: 13px 15px;
+            margin-bottom: 20px;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .image-section {
+            background: #fcfbf8;
+            border: 1px dashed #d9d4c7;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .image-preview,
+        .current-image {
+            margin-top: 15px;
+        }
+
+        .image-preview {
+            display: none;
+        }
+
+        .image-preview img,
+        .current-image img {
+            width: 220px;
+            max-width: 100%;
+            height: 145px;
+            object-fit: contain;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 5px;
+        }
+
+        .current-image small,
+        .image-preview small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .image-status {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 10px;
+            color: var(--green);
+        }
+
+        .form-note {
+            background: #fff8e9;
+            border-left: 3px solid var(--gold);
+            padding: 14px 16px;
+            border-radius: 5px;
+            color: #80652e;
+            font-size: 10px;
+            line-height: 1.8;
+            margin: 25px 0;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #eeeae0;
+            color: var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: #e3dfd4;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            background: #e9f6ef;
+            color: var(--green);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .message.warning {
+            background: #fbf3df;
+            color: #99732d;
+        }
+
+        .message.info {
+            background: #edf4fb;
+            color: #315d89;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+            padding: 30px 10px;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 13px 16px;
+            }
+
+            .brand h2 {
+                font-size: 13px;
+            }
+
+            .brand img {
+                width: 38px;
+                height: 38px;
+            }
+
+            .nav-actions {
+                gap: 9px;
+                font-size: 10px;
+            }
+
+            .logout-btn {
+                padding: 8px 10px;
+            }
+
+            .container {
+                margin-top: 30px;
+                padding: 0 15px;
+            }
+
+            .form-card {
+                padding: 22px 17px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{% url 'core:home' %}" class="brand">
+
+        <img
+            src="{% static 'images/LOGO_KARTAR.png' %}"
+            alt="Logo BHAKTI AKSARA"
+        >
+
+        <div>
+            <h2>BHAKTI AKSARA</h2>
+            <small>PROGRAM MANAGEMENT</small>
+        </div>
+
+    </a>
+
+    <div class="nav-actions">
+
+        <a href="{% url 'accounts:dashboard' %}">
+            Dashboard
+        </a>
+
+        <form method="POST" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+
+            <button class="logout-btn" type="submit">
+                Keluar
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <div class="breadcrumb">
+
+        <a href="{% url 'accounts:dashboard' %}">
+            Dashboard
+        </a>
+
+        /
+
+        <a href="{% url 'programs:list' %}">
+            Kelola Program
+        </a>
+
+        /
+
+        {{ page_title }}
+
+    </div>
+
+
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <section class="heading">
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="subtitle">
+            Kelola informasi program kerja Karang Taruna BHAKTI AKSARA.
+            Pastikan informasi yang dimasukkan sudah benar.
+        </p>
+
+    </section>
+
+
+    <section class="form-card">
+
+        <div class="form-intro">
+
+            <h2>Informasi Program</h2>
+
+            <p>
+                Lengkapi formulir berikut untuk menyimpan
+                informasi program kegiatan organisasi.
+            </p>
+
+            <div class="required-info">
+                * Wajib diisi. Gambar program bersifat opsional.
+            </div>
+
+        </div>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            id="programForm"
+        >
+
+            {% csrf_token %}
+
+
+            {% if form.non_field_errors %}
+
+                <div class="non-field-errors">
+                    {{ form.non_field_errors }}
+                </div>
+
+            {% endif %}
+
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+
+                        {{ field.label }}
+
+                        {% if field.field.required %}
+
+                            <span class="required">*</span>
+
+                        {% else %}
+
+                            <span class="optional">(Opsional)</span>
+
+                        {% endif %}
+
+                    </label>
+
+
+                    {% if field.name == "image" %}
+
+                        <div class="image-section">
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+
+                                <div class="help-text">
+                                    {{ field.help_text }}
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if program and program.image %}
+
+                                <div class="current-image" id="currentImage">
+
+                                    <img
+                                        src="{{ program.image.url }}"
+                                        alt="{{ program.name }}"
+                                        id="currentImagePreview"
+                                    >
+
+                                    <small>
+                                        Gambar program saat ini.
+                                        Gambar lama tetap digunakan jika
+                                        tidak memilih gambar baru.
+                                    </small>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <div
+                                class="image-preview"
+                                id="imagePreview"
+                            >
+
+                                <img
+                                    id="previewImage"
+                                    src=""
+                                    alt="Pratinjau gambar baru"
+                                >
+
+                                <small>
+                                    Pratinjau gambar yang akan diunggah.
+                                </small>
+
+                            </div>
+
+
+                            <div
+                                class="image-status"
+                                id="imageStatus"
+                            ></div>
+
+                        </div>
+
+                    {% else %}
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+
+                            <div class="help-text">
+                                {{ field.help_text }}
+                            </div>
+
+                        {% endif %}
+
+                    {% endif %}
+
+
+                    {% if field.errors %}
+
+                        <ul class="error-list">
+
+                            {% for error in field.errors %}
+
+                                <li>{{ error }}</li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+
+            <div class="form-note">
+
+                <strong>Perhatian:</strong>
+
+                Pastikan nama, tahun, deskripsi, target, dan status
+                program telah sesuai sebelum menyimpan data.
+
+                <br>
+
+                Format gambar yang diperbolehkan adalah JPG, JPEG,
+                PNG, dan WebP dengan ukuran maksimal 10 MB.
+                Pengunggahan gambar tidak wajib.
+
+            </div>
+
+
+            <div class="actions">
+
+                <a
+                    href="{% url 'programs:list' %}"
+                    class="btn btn-secondary"
+                >
+                    Batalkan
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="submitButton"
+                >
+                    {{ button_text }}
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <footer class="footer">
+
+        © {% now "Y" %} Karang Taruna BHAKTI AKSARA.
+
+        <br>
+
+        Bersama Mengabdi, Berkarya, dan Peduli untuk Masyarakat.
+
+    </footer>
+
+</main>
+
+
+<script>
+    const imageInput = document.querySelector('input[name="image"]');
+    const imagePreview = document.getElementById("imagePreview");
+    const previewImage = document.getElementById("previewImage");
+    const imageStatus = document.getElementById("imageStatus");
+    const submitButton = document.getElementById("submitButton");
+    const programForm = document.getElementById("programForm");
+
+    const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+
+    const ALLOWED_EXTENSIONS = [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+    ];
+
+    let previewObjectUrl = null;
+
+    if (imageInput) {
+
+        imageInput.addEventListener("change", function(event) {
+
+            const file = event.target.files[0];
+
+            if (!file) {
+
+                imagePreview.style.display = "none";
+                imageStatus.textContent = "";
+
+                if (previewObjectUrl) {
+                    URL.revokeObjectURL(previewObjectUrl);
+                    previewObjectUrl = null;
+                }
+
+                return;
+            }
+
+            const extension = file.name
+                .split(".")
+                .pop()
+                .toLowerCase();
+
+            if (!ALLOWED_EXTENSIONS.includes(extension)) {
+
+                alert(
+                    "Format gambar harus JPG, JPEG, PNG, atau WebP."
+                );
+
+                imageInput.value = "";
+                imagePreview.style.display = "none";
+
+                return;
+            }
+
+            if (file.size > MAX_IMAGE_SIZE) {
+
+                alert(
+                    "Ukuran gambar maksimal 10 MB."
+                );
+
+                imageInput.value = "";
+                imagePreview.style.display = "none";
+
+                return;
+            }
+
+            if (!file.type.startsWith("image/")) {
+
+                alert(
+                    "File yang dipilih bukan gambar yang valid."
+                );
+
+                imageInput.value = "";
+                imagePreview.style.display = "none";
+
+                return;
+            }
+
+            if (previewObjectUrl) {
+                URL.revokeObjectURL(previewObjectUrl);
+            }
+
+            previewObjectUrl = URL.createObjectURL(file);
+
+            previewImage.src = previewObjectUrl;
+
+            imagePreview.style.display = "block";
+
+            imageStatus.textContent =
+                "Gambar siap diunggah (" +
+                (file.size / (1024 * 1024)).toFixed(2) +
+                " MB).";
+
+        });
+
+    }
+
+
+    if (programForm) {
+
+        programForm.addEventListener("submit", function(event) {
+
+            if (
+                imageInput &&
+                imageInput.files.length > 0
+            ) {
+
+                const file = imageInput.files[0];
+
+                if (file.size > MAX_IMAGE_SIZE) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Ukuran gambar melebihi batas maksimal 10 MB."
+                    );
+
+                    return;
+                }
+
+            }
+
+            if (programForm.dataset.submitted === "true") {
+
+                event.preventDefault();
+
+                return;
+            }
+
+            programForm.dataset.submitted = "true";
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = "Menyimpan...";
+
+        });
+
+    }
+
+
+    window.addEventListener("beforeunload", function() {
+
+        if (previewObjectUrl) {
+            URL.revokeObjectURL(previewObjectUrl);
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

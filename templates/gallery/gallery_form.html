@@ -1,0 +1,1018 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | BHAKTI AKSARA</title>
+
+    <meta name="description" content="Formulir pengelolaan dokumentasi galeri Karang Taruna BHAKTI AKSARA.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0b1b30;
+            --navy-2: #132b47;
+            --gold: #c9a66b;
+            --gold-light: #e6d0a6;
+            --ivory: #f7f5f0;
+            --paper: #fffefa;
+            --ink: #1d2c3d;
+            --muted: #738091;
+            --line: #e9e4da;
+            --red: #bd4848;
+            --green: #27845d;
+            --font-body: "Manrope", sans-serif;
+            --font-display: "Playfair Display", Georgia, serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--ink);
+            background: var(--ivory);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            min-height: 76px;
+            padding: 12px max(calc((100% - 1100px) / 2), 25px);
+            color: white;
+            background: var(--navy);
+            box-shadow: 0 8px 25px rgba(11,27,48,.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 47px;
+            height: 47px;
+            object-fit: contain;
+            flex: 0 0 auto;
+        }
+
+        .brand-name {
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .brand-name span {
+            color: var(--gold-light);
+        }
+
+        .brand-name small {
+            display: block;
+            margin-top: 4px;
+            color: rgba(255,255,255,.58);
+            font-size: 7px;
+            letter-spacing: 2.2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,.8);
+            font-size: 10px;
+            font-weight: 700;
+            transition: color .2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold-light);
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            padding: 10px 16px;
+            color: white;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .logout-btn:hover {
+            color: var(--navy);
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        /* CONTAINER */
+
+        .container-main {
+            width: min(850px, calc(100% - 40px));
+            margin: 42px auto 0;
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 25px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .breadcrumb a {
+            color: #a17b48;
+            font-weight: 700;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--navy);
+        }
+
+        /* HEADING */
+
+        .page-label {
+            margin-bottom: 11px;
+            color: #a48659;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+        }
+
+        .page-title {
+            color: var(--navy);
+            font-family: var(--font-display);
+            font-size: clamp(28px, 4vw, 38px);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            max-width: 600px;
+            margin-top: 11px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin: 22px 0;
+        }
+
+        .message {
+            margin-bottom: 9px;
+            padding: 13px 16px;
+            color: var(--green);
+            background: #eaf5ee;
+            border: 1px solid #d7eadf;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .message.error {
+            color: var(--red);
+            background: #fff0f0;
+            border-color: #f3dddd;
+        }
+
+        .message.warning {
+            color: #8b682e;
+            background: #fff8e8;
+            border-color: #f1e3c3;
+        }
+
+        .message.info {
+            color: #315d83;
+            background: #edf5fc;
+            border-color: #d9e8f5;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            margin-top: 28px;
+            padding: 34px;
+            background: white;
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 38px rgba(11,27,48,.045);
+        }
+
+        .form-intro {
+            padding-bottom: 22px;
+            margin-bottom: 27px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .form-intro h2 {
+            color: var(--navy);
+            font-family: var(--font-display);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .form-intro p {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .form-section-label {
+            margin: 27px 0 19px;
+            color: #a48659;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+        }
+
+        /* FORM FIELDS */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        .form-group input:not([type="checkbox"]):not([type="radio"]),
+        .form-group select,
+        .form-group textarea {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: 12px 13px;
+            color: var(--ink);
+            background: white;
+            border: 1px solid #e3e0d9;
+            border-radius: 2px;
+            outline: none;
+            font-family: var(--font-body);
+            font-size: 11px;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,166,107,.13);
+        }
+
+        .form-group textarea {
+            min-height: 135px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        .form-group input[type="file"] {
+            padding: 9px;
+            background: var(--ivory);
+            cursor: pointer;
+        }
+
+        .form-group input[type="checkbox"],
+        .form-group input[type="radio"] {
+            width: auto;
+            min-height: auto;
+        }
+
+        .help-text {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .error-list {
+            margin-top: 8px;
+            padding-left: 17px;
+            color: var(--red);
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .error-list.non-field {
+            margin: 0 0 22px;
+            padding: 13px 16px 13px 30px;
+            background: #fff0f0;
+            border: 1px solid #f3dddd;
+        }
+
+        .invalid-field input,
+        .invalid-field select,
+        .invalid-field textarea {
+            border-color: var(--red) !important;
+        }
+
+        /* IMAGE PREVIEW */
+
+        .image-preview-area {
+            margin-top: 13px;
+            padding: 15px;
+            background: #faf9f6;
+            border: 1px solid var(--line);
+        }
+
+        .preview-heading {
+            margin-bottom: 10px;
+            color: var(--navy);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .current-image,
+        .preview-image {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            max-height: 230px;
+            object-fit: contain;
+            object-position: center;
+            background: #eeeae2;
+            border: 1px solid var(--line);
+        }
+
+        .current-image-caption,
+        .preview-caption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .preview-image {
+            display: none;
+        }
+
+        .preview-error {
+            display: none;
+            margin-top: 9px;
+            color: var(--red);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* NOTE */
+
+        .form-note {
+            margin: 26px 0;
+            padding: 17px 19px;
+            color: #80652e;
+            background: #fff8e9;
+            border-left: 3px solid var(--gold);
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .form-note strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #735728;
+        }
+
+        /* ACTIONS */
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 23px;
+            border-top: 1px solid var(--line);
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            min-height: 43px;
+            padding: 12px 20px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            font-family: var(--font-body);
+            font-size: 9px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .btn-primary {
+            color: white;
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .btn-primary:hover {
+            color: var(--navy);
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            color: var(--navy);
+            background: #f0ede6;
+            border-color: #e7e1d6;
+        }
+
+        .btn-secondary:hover {
+            color: white;
+            background: #647083;
+            border-color: #647083;
+        }
+
+        .btn-primary:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 30px 10px;
+            color: #929ba6;
+            font-size: 9px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .brand img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .brand-name {
+                font-size: 11px;
+            }
+
+            .nav-actions {
+                gap: 10px;
+            }
+
+            .nav-link {
+                display: none;
+            }
+
+            .logout-btn {
+                padding: 9px 11px;
+                font-size: 8px;
+            }
+
+            .container-main {
+                width: calc(100% - 30px);
+                margin-top: 28px;
+            }
+
+            .form-card {
+                padding: 23px 17px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .actions .btn {
+                width: 100%;
+            }
+
+            .current-image,
+            .preview-image {
+                max-width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =================================================
+         NAVBAR
+    ================================================== -->
+
+    <header class="navbar">
+
+        <a href="{% url 'core:home' %}" class="brand">
+
+            <img
+                src="{% static 'images/LOGO_KARTAR.png' %}"
+                alt="Logo BHAKTI AKSARA"
+            >
+
+            <div class="brand-name">
+                BHAKTI <span>AKSARA</span>
+                <small>GALLERY MANAGEMENT</small>
+            </div>
+
+        </a>
+
+        <div class="nav-actions">
+
+            <a
+                href="{% url 'gallery:list' %}"
+                class="nav-link"
+            >
+                Kelola Galeri
+            </a>
+
+            <a
+                href="{% url 'accounts:dashboard' %}"
+                class="nav-link"
+            >
+                Dashboard
+            </a>
+
+            <form
+                method="POST"
+                action="{% url 'accounts:logout' %}"
+                class="logout-form"
+            >
+                {% csrf_token %}
+
+                <button type="submit" class="logout-btn">
+                    KELUAR
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="container-main">
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="{% url 'accounts:dashboard' %}">
+                Dashboard
+            </a>
+
+            <span>/</span>
+
+            <a href="{% url 'gallery:list' %}">
+                Kelola Galeri
+            </a>
+
+            <span>/</span>
+
+            <span>{{ page_title }}</span>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <div class="page-label">
+            ADMINISTRATION / DOCUMENTATION
+        </div>
+
+        <h1 class="page-title">
+            {{ page_title }}
+        </h1>
+
+        <p class="subtitle">
+            Lengkapi informasi dokumentasi kegiatan
+            Karang Taruna BHAKTI AKSARA dengan benar.
+            Pastikan foto dan keterangan sesuai dengan kegiatan.
+        </p>
+
+
+        <!-- NOTIFICATIONS -->
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- FORM CARD -->
+
+        <section class="form-card">
+
+            <div class="form-intro">
+
+                <h2>Informasi Dokumentasi</h2>
+
+                <p>
+                    Isi data dokumentasi pada kolom yang tersedia.
+                    Kolom bertanda bintang (*) wajib diisi.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+                id="galleryForm"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- NON FIELD ERRORS -->
+
+                {% if form.non_field_errors %}
+
+                    <ul class="error-list non-field">
+
+                        {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+
+                    </ul>
+
+                {% endif %}
+
+
+                <!-- FORM FIELDS -->
+
+                {% for field in form %}
+
+                    <div class="form-group {% if field.errors %}invalid-field{% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+
+                            {{ field.label }}
+
+                            {% if field.field.required %}
+                                <span class="required">*</span>
+                            {% endif %}
+
+                        </label>
+
+
+                        {{ field }}
+
+
+                        {% if field.help_text %}
+
+                            <div class="help-text">
+                                {{ field.help_text }}
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- FIELD ERRORS -->
+
+                        {% if field.errors %}
+
+                            <ul class="error-list">
+
+                                {% for error in field.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+
+                            </ul>
+
+                        {% endif %}
+
+
+                        <!-- CURRENT IMAGE AND PREVIEW -->
+
+                        {% if field.name == "image" %}
+
+                            <div class="image-preview-area">
+
+                                {% if gallery and gallery.image %}
+
+                                    <div id="currentImageContainer">
+
+                                        <div class="preview-heading">
+                                            FOTO DOKUMENTASI SAAT INI
+                                        </div>
+
+                                        <img
+                                            src="{{ gallery.image.url }}"
+                                            alt="{{ gallery.title }}"
+                                            class="current-image"
+                                            id="currentImage"
+                                        >
+
+                                        <p class="current-image-caption">
+                                            Foto lama akan tetap digunakan
+                                            jika kamu tidak memilih foto baru.
+                                        </p>
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                <div id="newPreviewContainer" style="display:none; margin-top:16px;">
+
+                                    <div class="preview-heading">
+                                        PREVIEW FOTO BARU
+                                    </div>
+
+                                    <img
+                                        id="previewImage"
+                                        class="preview-image"
+                                        alt="Preview dokumentasi yang akan diunggah"
+                                    >
+
+                                    <p class="preview-caption">
+                                        Tampilan foto yang akan diunggah.
+                                    </p>
+
+                                </div>
+
+
+                                <div
+                                    class="preview-error"
+                                    id="previewError"
+                                    role="alert"
+                                ></div>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- INFORMATION NOTE -->
+
+                <div class="form-note">
+
+                    <strong>Perhatian sebelum menyimpan</strong>
+
+                    Pastikan judul dokumentasi, foto, tahun,
+                    keterangan, dan aktivitas sudah sesuai.
+                    Gunakan foto dokumentasi yang relevan dengan
+                    kegiatan Karang Taruna BHAKTI AKSARA.
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="actions">
+
+                    <a
+                        href="{% url 'gallery:list' %}"
+                        class="btn btn-secondary"
+                    >
+                        BATALKAN
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="submitButton"
+                    >
+                        {{ button_text }}
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            © {% now "Y" %} Karang Taruna BHAKTI AKSARA.
+
+            <br>
+
+            Bersama Mengabdi, Berkarya, dan Peduli untuk Masyarakat.
+
+        </footer>
+
+    </main>
+
+
+    <!-- =================================================
+         IMAGE PREVIEW JAVASCRIPT
+    ================================================== -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const imageInput = document.querySelector(
+                'input[name="image"]'
+            );
+
+            const previewImage = document.getElementById(
+                "previewImage"
+            );
+
+            const previewContainer = document.getElementById(
+                "newPreviewContainer"
+            );
+
+            const previewError = document.getElementById(
+                "previewError"
+            );
+
+            const submitButton = document.getElementById(
+                "submitButton"
+            );
+
+            const galleryForm = document.getElementById(
+                "galleryForm"
+            );
+
+            let currentPreviewUrl = null;
+
+
+            // PREVIEW FOTO BARU
+
+            if (imageInput && previewImage && previewContainer) {
+
+                imageInput.addEventListener("change", function () {
+
+                    const file = this.files && this.files[0];
+
+                    previewError.style.display = "none";
+                    previewError.textContent = "";
+
+                    if (currentPreviewUrl) {
+                        URL.revokeObjectURL(currentPreviewUrl);
+                        currentPreviewUrl = null;
+                    }
+
+                    if (!file) {
+                        previewContainer.style.display = "none";
+                        return;
+                    }
+
+                    // Periksa tipe file
+
+                    if (!file.type.startsWith("image/")) {
+
+                        previewError.textContent =
+                            "File yang dipilih bukan gambar. Silakan pilih file gambar.";
+
+                        previewError.style.display = "block";
+
+                        this.value = "";
+
+                        previewContainer.style.display = "none";
+
+                        return;
+                    }
+
+                    // Periksa ukuran maksimal sisi klien: 10 MB
+
+                    const maxSize = 10 * 1024 * 1024;
+
+                    if (file.size > maxSize) {
+
+                        previewError.textContent =
+                            "Ukuran file melebihi 10 MB. Silakan pilih gambar yang lebih kecil.";
+
+                        previewError.style.display = "block";
+
+                        this.value = "";
+
+                        previewContainer.style.display = "none";
+
+                        return;
+                    }
+
+                    // Tampilkan preview
+
+                    currentPreviewUrl = URL.createObjectURL(file);
+
+                    previewImage.src = currentPreviewUrl;
+
+                    previewContainer.style.display = "block";
+
+                });
+
+            }
+
+
+            // CEGAH SUBMIT GANDA
+
+            if (galleryForm && submitButton) {
+
+                galleryForm.addEventListener("submit", function () {
+
+                    if (!galleryForm.checkValidity()) {
+                        return;
+                    }
+
+                    submitButton.disabled = true;
+
+                    submitButton.textContent = "MENYIMPAN...";
+
+                });
+
+            }
+
+
+            // BERSIHKAN URL PREVIEW
+
+            window.addEventListener("beforeunload", function () {
+
+                if (currentPreviewUrl) {
+                    URL.revokeObjectURL(currentPreviewUrl);
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

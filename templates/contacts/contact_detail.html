@@ -1,0 +1,452 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detail Pesan | BHAKTI AKSARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101d35;
+            --navy-light: #1c2e4e;
+            --gold: #c9a45c;
+            --cream: #f7f5ef;
+            --white: #fff;
+            --text: #29354a;
+            --muted: #8490a1;
+            --border: #e9e7e1;
+            --green: #23845b;
+            --red: #c74747;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .navbar {
+            min-height: 75px;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 6%;
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .brand img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .brand small {
+            display: block;
+            color: #d5c08f;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #f0dfb8;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        main {
+            width: min(850px, 92%);
+            margin: 42px auto 60px;
+            flex: 1;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(16, 29, 53, .04);
+        }
+
+        .card-header {
+            padding: 23px 27px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .card-header h2 {
+            color: var(--navy);
+            font-size: 16px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-read {
+            background: #e5f5ec;
+            color: var(--green);
+        }
+
+        .status-unread {
+            background: #fff3d9;
+            color: #936516;
+        }
+
+        .card-body {
+            padding: 27px;
+        }
+
+        .sender-info {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-label {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .message-section {
+            padding-top: 25px;
+        }
+
+        .message-section h3 {
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .message-content {
+            background: #faf9f6;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 22px 27px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 41px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-light);
+        }
+
+        .btn-secondary {
+            background: #f0efe9;
+            color: var(--navy);
+        }
+
+        .btn-delete {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message-alert {
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: #e8f5ec;
+            color: var(--green);
+            font-size: 12px;
+        }
+
+        .message-alert.error {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 13px 4%;
+            }
+
+            main {
+                margin-top: 28px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .sender-info {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .card-body {
+                padding: 20px;
+            }
+
+            .card-header,
+            .actions {
+                padding: 18px 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'core:home' %}" class="brand">
+        <img src="{% static 'images/LOGO_KARTAR.png' %}" alt="Logo BHAKTI AKSARA">
+        <span>
+            BHAKTI AKSARA
+            <small>KARANG TARUNA</small>
+        </span>
+    </a>
+
+    <a href="{% url 'contacts:list' %}" class="nav-link">
+        Kembali ke Pesan Masuk
+    </a>
+</nav>
+
+<main>
+
+    <section class="heading">
+        <p class="eyebrow">Administrasi Website</p>
+        <h1>Detail Pesan</h1>
+        <p class="subtitle">
+            Baca dan kelola pesan yang dikirim oleh pengunjung website.
+        </p>
+    </section>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message-alert {% if message.tags == 'error' %}error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="card">
+
+        <div class="card-header">
+            <h2>{{ contact_message.subject }}</h2>
+
+            {% if contact_message.is_read %}
+                <span class="status status-read">
+                    Sudah Dibaca
+                </span>
+            {% else %}
+                <span class="status status-unread">
+                    Belum Dibaca
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="card-body">
+
+            <div class="sender-info">
+
+                <div>
+                    <span class="info-label">Nama Pengirim</span>
+                    <span class="info-value">
+                        {{ contact_message.name }}
+                    </span>
+                </div>
+
+                <div>
+                    <span class="info-label">Alamat Email</span>
+                    <span class="info-value">
+                        {{ contact_message.email }}
+                    </span>
+                </div>
+
+                <div>
+                    <span class="info-label">Tanggal Dikirim</span>
+                    <span class="info-value">
+                        {{ contact_message.created_at|date:"d F Y, H:i" }} WIB
+                    </span>
+                </div>
+
+                <div>
+                    <span class="info-label">Status Pesan</span>
+                    <span class="info-value">
+                        {% if contact_message.is_read %}
+                            Sudah dibaca
+                        {% else %}
+                            Belum dibaca
+                        {% endif %}
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="message-section">
+                <h3>Isi Pesan</h3>
+
+                <div class="message-content">{{ contact_message.message }}</div>
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="{% url 'contacts:list' %}" class="btn btn-secondary">
+                Kembali
+            </a>
+
+            <form
+                method="POST"
+                action="{% url 'contacts:toggle_read' contact_message.pk %}"
+            >
+                {% csrf_token %}
+
+                {% if contact_message.is_read %}
+                    <button type="submit" class="btn btn-primary">
+                        Tandai Belum Dibaca
+                    </button>
+                {% else %}
+                    <button type="submit" class="btn btn-primary">
+                        Tandai Sudah Dibaca
+                    </button>
+                {% endif %}
+            </form>
+
+            <a
+                href="{% url 'contacts:delete' contact_message.pk %}"
+                class="btn btn-delete"
+            >
+                Hapus Pesan
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © {% now "Y" %} Karang Taruna BHAKTI AKSARA. All Rights Reserved.
+</footer>
+
+</body>
+</html>

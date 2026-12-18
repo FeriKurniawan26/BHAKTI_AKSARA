@@ -1,0 +1,560 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | BHAKTI AKSARA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102542;
+            --navy-light: #193858;
+            --gold: #c5a45b;
+            --cream: #f7f6f1;
+            --white: #ffffff;
+            --text: #26364a;
+            --muted: #8993a1;
+            --border: #e8e8e4;
+            --red: #c44b4b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 4px;
+        }
+
+        .brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            color: #d6c28e;
+            letter-spacing: 1px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            border: 1px solid rgba(255,255,255,.35);
+            background: transparent;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 24px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .heading {
+            margin-bottom: 27px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 9px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+        }
+
+        .form-section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 19px;
+            margin-bottom: 23px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text);
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197,164,91,.10);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 230px;
+            line-height: 1.7;
+        }
+
+        input[type="file"].form-control {
+            padding: 10px;
+        }
+
+        .help-text {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .field-error {
+            font-size: 11px;
+            color: var(--red);
+            margin-top: 7px;
+        }
+
+        .error-summary {
+            padding: 15px;
+            background: #fff0f0;
+            border: 1px solid #f2d1d1;
+            border-radius: 8px;
+            color: var(--red);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .image-preview {
+            margin-top: 13px;
+        }
+
+        .image-preview img {
+            display: block;
+            max-width: 220px;
+            max-height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 27px 0;
+        }
+
+        .info-box {
+            padding: 14px 16px;
+            background: #f8f5eb;
+            border-left: 3px solid var(--gold);
+            border-radius: 5px;
+            font-size: 11px;
+            line-height: 1.7;
+            color: #75623b;
+            margin-bottom: 25px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-light);
+        }
+
+        .btn-secondary {
+            background: #eeeae0;
+            color: var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: #e2dac7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 30px;
+            }
+
+            .form-card {
+                padding: 22px 17px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .nav-actions {
+                gap: 10px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .form-actions .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <!-- PERBAIKAN: URL BERANDA MENGGUNAKAN NAMESPACE CORE -->
+    <a href="{% url 'core:home' %}" class="brand">
+
+        <img
+            src="{% static 'images/LOGO_KARTAR.png' %}"
+            alt="Logo BHAKTI AKSARA"
+        >
+
+        <div>
+            <h2>BHAKTI AKSARA</h2>
+            <small>ARTICLE MANAGEMENT</small>
+        </div>
+
+    </a>
+
+    <div class="nav-actions">
+
+        <a href="{% url 'accounts:dashboard' %}">
+            Dashboard
+        </a>
+
+        <form
+            method="POST"
+            action="{% url 'accounts:logout' %}"
+        >
+            {% csrf_token %}
+
+            <button type="submit" class="logout-btn">
+                Keluar
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+
+<!-- KONTEN UTAMA -->
+<main class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+
+        <a href="{% url 'accounts:dashboard' %}">
+            Dashboard
+        </a>
+
+        /
+
+        <a href="{% url 'articles:list' %}">
+            Kelola Artikel
+        </a>
+
+        /
+
+        {{ page_title }}
+
+    </div>
+
+
+    <!-- JUDUL HALAMAN -->
+    <section class="heading">
+
+        <div class="eyebrow">
+            CONTENT MANAGEMENT
+        </div>
+
+        <h1>
+            {{ page_title }}
+        </h1>
+
+        <p class="subtitle">
+            Lengkapi informasi artikel dengan jelas dan informatif
+            agar dapat dibaca oleh masyarakat.
+        </p>
+
+    </section>
+
+
+    <!-- FORMULIR ARTIKEL -->
+    <section class="form-card">
+
+        <h2 class="form-section-title">
+            Informasi Artikel
+        </h2>
+
+
+        <!-- PESAN NOTIFIKASI -->
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="error-summary">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- ERROR FORM -->
+        {% if form.non_field_errors %}
+
+            <div class="error-summary">
+                {{ form.non_field_errors }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- FORM INPUT -->
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+
+                        {{ field.label }}
+
+                        {% if field.field.required %}
+                            <span class="required">*</span>
+                        {% endif %}
+
+                    </label>
+
+
+                    {{ field }}
+
+
+                    <!-- PETUNJUK INPUT -->
+                    {% if field.help_text %}
+
+                        <div class="help-text">
+                            {{ field.help_text }}
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- ERROR PER FIELD -->
+                    {% if field.errors %}
+
+                        {% for error in field.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+
+                    <!-- PREVIEW GAMBAR -->
+                    {% if field.name == "image" and article.image %}
+
+                        <div class="image-preview">
+
+                            <p class="help-text">
+                                Gambar saat ini:
+                            </p>
+
+                            <img
+                                src="{{ article.image.url }}"
+                                alt="Gambar artikel saat ini"
+                            >
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- INFORMASI -->
+            <div class="info-box">
+
+                <strong>Informasi:</strong>
+
+                Artikel dengan status Draft belum ditampilkan
+                sebagai artikel publik. Pilih Published jika
+                artikel sudah siap dipublikasikan.
+
+            </div>
+
+
+            <hr class="divider">
+
+
+            <!-- TOMBOL FORM -->
+            <div class="form-actions">
+
+                <a
+                    href="{% url 'articles:list' %}"
+                    class="btn btn-secondary"
+                >
+                    Kembali
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    {{ button_text }}
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    © {% now "Y" %} Karang Taruna BHAKTI AKSARA.
+
+    Bersama Mengabdi, Berkarya, dan Peduli.
+
+</footer>
+
+</body>
+</html>

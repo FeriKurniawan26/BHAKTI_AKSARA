@@ -1,0 +1,544 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hubungi Kami | BHAKTI AKSARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101d35;
+            --navy-light: #1c2e4e;
+            --gold: #c9a45c;
+            --cream: #f7f5ef;
+            --white: #fff;
+            --text: #29354a;
+            --muted: #8490a1;
+            --border: #e9e7e1;
+            --green: #23845b;
+            --red: #c74747;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .navbar {
+            min-height: 76px;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 7%;
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .brand small {
+            display: block;
+            color: #d5c08f;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 23px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #f0dfb8;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .hero {
+            background: var(--navy);
+            padding: 55px 20px 105px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-label {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 45px);
+            margin-bottom: 13px;
+        }
+
+        .hero p {
+            max-width: 560px;
+            margin: auto;
+            color: #d4dbe6;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .main-container {
+            width: min(1050px, 92%);
+            margin: -65px auto 70px;
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.35fr;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 18px 50px rgba(16, 29, 53, .10);
+        }
+
+        .info-panel {
+            background: var(--navy-light);
+            padding: 38px 30px;
+            color: white;
+        }
+
+        .info-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 14px;
+        }
+
+        .info-panel > p {
+            color: #d0d8e4;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 13px;
+            margin-bottom: 24px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: rgba(201, 164, 92, .15);
+            color: var(--gold);
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .info-item span {
+            display: block;
+            color: #d0d8e4;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .social-title {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 30px 0 13px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-links a {
+            color: #e5e9f0;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        .form-panel {
+            padding: 38px 40px;
+        }
+
+        .form-panel h2 {
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+            background: #e8f5ec;
+            color: var(--green);
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 13px;
+            font-family: inherit;
+            font-size: 12px;
+            color: var(--text);
+            outline: none;
+            transition: .2s;
+        }
+
+        input {
+            min-height: 45px;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 164, 92, .12);
+        }
+
+        .field-errors {
+            color: var(--red);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .field-errors ul {
+            list-style: none;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        .submit-btn {
+            min-height: 46px;
+            width: 100%;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: var(--navy);
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+        }
+
+        .privacy-note {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: var(--navy);
+            color: #b9c2d0;
+            padding: 25px 15px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media(max-width: 750px) {
+            .navbar {
+                padding: 13px 4%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-panel,
+            .form-panel {
+                padding: 28px 22px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .nav-links a:nth-child(2) {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .hero {
+                padding-top: 43px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'core:home' %}" class="brand">
+        <img src="{% static 'images/LOGO_KARTAR.png' %}" alt="Logo BHAKTI AKSARA">
+        <span>
+            BHAKTI AKSARA
+            <small>KARANG TARUNA</small>
+        </span>
+    </a>
+
+    <div class="nav-links">
+        <a href="{% url 'core:home' %}">Beranda</a>
+        <a href="{% url 'accounts:login' %}">Login</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <p class="hero-label">Kami Siap Mendengar</p>
+    <h1>Hubungi Kami</h1>
+    <p>
+        Punya pertanyaan, saran, atau ingin mengetahui lebih lanjut
+        mengenai kegiatan kami? Silakan sampaikan melalui formulir berikut.
+    </p>
+</section>
+
+<main class="main-container">
+
+    <div class="contact-grid">
+
+        <aside class="info-panel">
+            <h2>Mari Terhubung</h2>
+
+            <p>
+                Kami terbuka terhadap komunikasi, kolaborasi,
+                dan partisipasi masyarakat untuk menciptakan
+                kegiatan yang bermanfaat.
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">⌖</div>
+                <div>
+                    <strong>Wilayah Kegiatan</strong>
+                    <span>
+                        Dusun Beluk Kidul, Desa Sroyo,<br>
+                        Kecamatan Jaten, Kabupaten Karanganyar,<br>
+                        Jawa Tengah.
+                    </span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">✉</div>
+                <div>
+                    <strong>Pesan dan Pertanyaan</strong>
+                    <span>
+                        Kirimkan pesan melalui formulir kontak.
+                        Tim kami dapat menindaklanjutinya.
+                    </span>
+                </div>
+            </div>
+
+            <p class="social-title">MEDIA SOSIAL</p>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/cintaanakyatim.id/" target="_blank" rel="noopener noreferrer">
+                    Instagram: @cintaanakyatim.id
+                </a>
+
+                <a href="https://www.tiktok.com/@kt_bhaktiaksara" target="_blank" rel="noopener noreferrer">
+                    TikTok: @kt_bhaktiaksara
+                </a>
+
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+                    YouTube: BLOCKID TV
+                </a>
+            </div>
+        </aside>
+
+        <section class="form-panel">
+
+            <h2>Kirim Pesan</h2>
+
+            <p class="form-description">
+                Isi informasi berikut dengan benar.
+                Pesan Anda akan diterima oleh pengelola website.
+            </p>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="field-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+
+                    {% for field in form %}
+                        <div class="form-group {% if field.name == 'message' %}full{% endif %}">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                <span class="required">*</span>
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="field-errors">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Kirim Pesan
+                </button>
+
+                <p class="privacy-note">
+                    Informasi yang Anda kirimkan digunakan untuk keperluan
+                    komunikasi organisasi dan hanya dapat dikelola oleh Admin.
+                </p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    © {% now "Y" %} Karang Taruna BHAKTI AKSARA. All Rights Reserved.
+</footer>
+
+</body>
+</html>

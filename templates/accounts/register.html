@@ -1,0 +1,465 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun | BHAKTI AKSARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #10233f;
+            --navy-light: #1b3659;
+            --gold: #d8b56d;
+            --cream: #f8f6f0;
+            --white: #ffffff;
+            --text: #263447;
+            --muted: #778397;
+            --border: #e4e8ed;
+            --danger: #c44747;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 18px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1080px;
+            min-height: 680px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(16, 35, 63, 0.12);
+        }
+
+        /* BRAND PANEL */
+
+        .brand-panel {
+            position: relative;
+            padding: 55px 45px;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(216,181,109,.2), transparent 35%),
+                linear-gradient(145deg, var(--navy), var(--navy-light));
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border: 1px solid rgba(216,181,109,.25);
+            border-radius: 50%;
+            right: -160px;
+            bottom: -150px;
+            box-shadow:
+                0 0 0 35px rgba(216,181,109,.04),
+                0 0 0 75px rgba(216,181,109,.03);
+            pointer-events: none;
+        }
+
+        .brand-logo {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            background: white;
+            border-radius: 50%;
+            padding: 7px;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .brand-line {
+            width: 55px;
+            height: 3px;
+            background: var(--gold);
+            margin: 22px 0;
+        }
+
+        .brand-description {
+            color: rgba(255,255,255,.76);
+            line-height: 1.8;
+            font-size: 14px;
+            max-width: 330px;
+        }
+
+        .brand-footer {
+            color: rgba(255,255,255,.55);
+            font-size: 12px;
+            line-height: 1.7;
+            z-index: 1;
+        }
+
+        /* FORM PANEL */
+
+        .form-panel {
+            padding: 55px 65px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #a17c37;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .form-heading h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            background: #fceeee;
+            color: var(--danger);
+        }
+
+        .message.success {
+            background: #edf8f0;
+            color: #287747;
+        }
+
+        /* FORM FIELDS */
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fcfcfd;
+            transition: .2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(216,181,109,.15);
+            background: white;
+        }
+
+        .field-error {
+            color: var(--danger);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .helptext {
+            display: block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .helptext ul {
+            padding-left: 18px;
+            margin-top: 5px;
+        }
+
+        .helptext li {
+            margin-bottom: 3px;
+        }
+
+        /* BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            padding: 15px;
+            background: var(--navy);
+            color: white;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: .25s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--navy-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16,35,63,.15);
+        }
+
+        /* BOTTOM LINKS */
+
+        .form-bottom {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 22px;
+        }
+
+        .form-bottom a {
+            color: var(--navy);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .form-bottom a:hover {
+            color: #a17c37;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--muted) !important;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .back-home:hover {
+            color: var(--navy) !important;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+
+            .brand-panel {
+                padding: 30px;
+                min-height: 250px;
+            }
+
+            .brand-footer {
+                margin-top: 25px;
+            }
+
+            .form-panel {
+                padding: 38px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .auth-container {
+                border-radius: 16px;
+            }
+
+            .brand-panel {
+                min-height: 220px;
+            }
+
+            .form-panel {
+                padding: 32px 22px;
+            }
+
+            .form-heading h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <!-- BRAND PANEL -->
+    <section class="brand-panel">
+
+        <div>
+            <img
+                src="{% static 'images/LOGO_KARTAR.png' %}"
+                alt="Logo BHAKTI AKSARA"
+                class="brand-logo"
+            >
+
+            <div class="brand-name">BHAKTI AKSARA</div>
+
+            <div class="brand-line"></div>
+
+            <p class="brand-description">
+                Bersama Mengabdi, Berkarya, dan Peduli untuk Masyarakat.
+                Bergabunglah bersama generasi muda yang aktif,
+                kreatif, mandiri, dan peduli terhadap lingkungan.
+            </p>
+        </div>
+
+        <div class="brand-footer">
+            KARANG TARUNA BHAKTI AKSARA<br>
+            Dusun Beluk Kidul, Desa Sroyo
+        </div>
+
+    </section>
+
+
+    <!-- FORM PANEL -->
+    <section class="form-panel">
+
+        <div class="form-heading">
+            <div class="eyebrow">Bergabung Bersama Kami</div>
+
+            <h1>Buat Akun</h1>
+
+            <p>
+                Lengkapi informasi berikut untuk membuat akun
+                dan mengakses fitur pengguna website.
+            </p>
+        </div>
+
+
+        <!-- DJANGO MESSAGES -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {% if message.tags == 'success' %}success{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <!-- REGISTRATION FORM -->
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field.as_widget|safe }}
+
+                    {% if field.help_text %}
+                        <div class="helptext">
+                            {{ field.help_text|safe }}
+                        </div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="field-error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- NON FIELD ERRORS -->
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <div class="field-error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
+            <button type="submit" class="submit-btn">
+                Daftar Sekarang
+            </button>
+
+        </form>
+
+
+        <!-- LOGIN AND HOME LINKS -->
+        <div class="form-bottom">
+
+            Sudah memiliki akun?
+
+            <a href="{% url 'accounts:login' %}">
+                Masuk di sini
+            </a>
+
+            <br>
+
+            <a href="{% url 'core:home' %}" class="back-home">
+                ← Kembali ke Beranda
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

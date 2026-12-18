@@ -1,0 +1,591 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Konfirmasi Penghapusan | BHAKTI AKSARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0b1b30;
+            --navy-2: #132b47;
+            --gold: #c9a66b;
+            --gold-light: #e6d0a6;
+            --ivory: #f7f5f0;
+            --white: #fffefa;
+            --ink: #1d2c3d;
+            --muted: #738091;
+            --line: #e9e4da;
+            --red: #bd4848;
+            --red-dark: #a33535;
+            --font-body: "Manrope", sans-serif;
+            --font-display: "Playfair Display", Georgia, serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--ink);
+            background: var(--ivory);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 76px;
+            padding: 12px max(calc((100% - 1100px) / 2), 25px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            color: white;
+            background: var(--navy);
+            box-shadow: 0 8px 25px rgba(11,27,48,.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .brand-name span {
+            color: var(--gold-light);
+        }
+
+        .brand-name small {
+            display: block;
+            margin-top: 4px;
+            color: rgba(255,255,255,.6);
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        .back-link {
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        /* MAIN */
+
+        main {
+            width: min(100% - 36px, 600px);
+            margin: 60px auto;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100%;
+            padding: 38px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            box-shadow: 0 15px 45px rgba(11,27,48,.06);
+            text-align: center;
+        }
+
+        /* WARNING */
+
+        .warning-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 23px;
+            display: grid;
+            place-items: center;
+            color: var(--red);
+            background: #fff0f0;
+            border: 1px solid #f5dede;
+            border-radius: 50%;
+            font-size: 31px;
+            font-weight: 800;
+        }
+
+        .eyebrow {
+            margin-bottom: 11px;
+            color: #a48659;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+        }
+
+        h1 {
+            color: var(--navy);
+            font-family: var(--font-display);
+            font-size: clamp(25px, 4vw, 33px);
+            line-height: 1.3;
+        }
+
+        .description {
+            max-width: 430px;
+            margin: 13px auto 25px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* GALLERY PREVIEW */
+
+        .preview {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #faf9f6;
+            border: 1px solid var(--line);
+            text-align: left;
+        }
+
+        .preview-label {
+            margin-bottom: 12px;
+            color: #a48659;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+        }
+
+        .preview img {
+            display: block;
+            width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            object-position: center;
+            background: #eeeae2;
+            border: 1px solid var(--line);
+        }
+
+        .image-placeholder {
+            min-height: 130px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--muted);
+            background: #f0eee8;
+            font-size: 10px;
+        }
+
+        .preview-info {
+            padding-top: 14px;
+        }
+
+        .preview-info h2 {
+            margin-bottom: 8px;
+            color: var(--navy);
+            font-family: var(--font-display);
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .preview-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 9px;
+        }
+
+        .meta-item {
+            display: inline-flex;
+            padding: 6px 9px;
+            color: #75603e;
+            background: #f5f0e5;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .preview-caption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        /* WARNING NOTE */
+
+        .warning-note {
+            margin-bottom: 25px;
+            padding: 13px 15px;
+            color: #934040;
+            background: #fff3f3;
+            border-left: 3px solid var(--red);
+            font-size: 9px;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .warning-note strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 11px;
+        }
+
+        .btn {
+            min-height: 44px;
+            padding: 12px 20px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            font-family: var(--font-body);
+            font-size: 9px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .btn-cancel {
+            color: var(--navy);
+            background: #f0ede6;
+            border-color: #e7e1d6;
+        }
+
+        .btn-cancel:hover {
+            color: white;
+            background: #647083;
+            border-color: #647083;
+        }
+
+        .btn-delete {
+            color: white;
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .btn-delete:hover {
+            background: var(--red-dark);
+            border-color: var(--red-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-delete:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 15px;
+            color: #929ba6;
+            font-size: 9px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                min-height: 68px;
+                padding: 12px 16px;
+            }
+
+            .brand img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .brand-name {
+                font-size: 11px;
+            }
+
+            .back-link {
+                font-size: 9px;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+
+            .card {
+                padding: 27px 18px;
+            }
+
+            .warning-icon {
+                width: 58px;
+                height: 58px;
+                font-size: 26px;
+            }
+
+            .preview {
+                padding: 11px;
+            }
+
+            .preview img {
+                max-height: 210px;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="{% url 'core:home' %}" class="brand">
+
+            <img
+                src="{% static 'images/LOGO_KARTAR.png' %}"
+                alt="Logo BHAKTI AKSARA"
+            >
+
+            <div class="brand-name">
+                BHAKTI <span>AKSARA</span>
+
+                <small>
+                    KARANG TARUNA
+                </small>
+            </div>
+
+        </a>
+
+        <a
+            href="{% url 'gallery:list' %}"
+            class="back-link"
+        >
+            KEMBALI KE GALERI
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <section class="card">
+
+            <div class="warning-icon" aria-hidden="true">
+                !
+            </div>
+
+            <p class="eyebrow">
+                ADMINISTRATION / CONFIRMATION
+            </p>
+
+            <h1>
+                Hapus Dokumentasi?
+            </h1>
+
+            <p class="description">
+                Apakah Anda yakin ingin menghapus dokumentasi
+                berikut dari galeri BHAKTI AKSARA?
+                Tindakan ini tidak dapat dibatalkan melalui halaman ini.
+            </p>
+
+
+            <!-- DOCUMENTATION PREVIEW -->
+
+            <div class="preview">
+
+                <div class="preview-label">
+                    DOKUMENTASI YANG AKAN DIHAPUS
+                </div>
+
+                {% if gallery.image %}
+
+                    <img
+                        src="{{ gallery.image.url }}"
+                        alt="{{ gallery.title }}"
+                    >
+
+                {% else %}
+
+                    <div class="image-placeholder">
+                        Foto dokumentasi tidak tersedia.
+                    </div>
+
+                {% endif %}
+
+
+                <div class="preview-info">
+
+                    <h2>
+                        {{ gallery.title }}
+                    </h2>
+
+                    <div class="preview-meta">
+
+                        <span class="meta-item">
+                            Tahun: {{ gallery.year }}
+                        </span>
+
+                        {% if gallery.activity %}
+
+                            <span class="meta-item">
+                                {{ gallery.activity.title }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% if gallery.caption %}
+
+                        <p class="preview-caption">
+                            {{ gallery.caption|truncatechars:220 }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- WARNING -->
+
+            <div class="warning-note">
+
+                <strong>Perhatian!</strong>
+
+                Dokumentasi yang dihapus tidak akan lagi
+                ditampilkan pada halaman galeri.
+                Pastikan Anda telah memilih dokumentasi yang benar.
+
+            </div>
+
+
+            <!-- CONFIRMATION FORM -->
+
+            <form
+                method="POST"
+                id="deleteForm"
+            >
+
+                {% csrf_token %}
+
+                <div class="actions">
+
+                    <a
+                        href="{% url 'gallery:list' %}"
+                        class="btn btn-cancel"
+                    >
+                        BATALKAN
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-delete"
+                        id="deleteButton"
+                    >
+                        YA, HAPUS DOKUMENTASI
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © {% now "Y" %} Karang Taruna BHAKTI AKSARA.
+
+        <br>
+
+        Bersama Mengabdi, Berkarya, dan Peduli untuk Masyarakat.
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const deleteForm = document.getElementById("deleteForm");
+            const deleteButton = document.getElementById("deleteButton");
+
+            if (deleteForm && deleteButton) {
+
+                deleteForm.addEventListener("submit", function () {
+
+                    deleteButton.disabled = true;
+
+                    deleteButton.textContent = "MENGHAPUS...";
+
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

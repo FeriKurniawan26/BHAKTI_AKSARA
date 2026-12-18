@@ -1,0 +1,437 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | BHAKTI AKSARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101d35;
+            --navy-light: #1c2e4e;
+            --gold: #c9a45c;
+            --cream: #f7f5ef;
+            --white: #ffffff;
+            --text: #29354a;
+            --muted: #8490a1;
+            --border: #e9e7e1;
+            --red: #c74747;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .navbar {
+            min-height: 75px;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 6%;
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .brand img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .brand small {
+            display: block;
+            color: #d5c08f;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #f0dfb8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: min(850px, 92%);
+            margin: 42px auto 65px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 32px;
+            box-shadow: 0 10px 35px rgba(16, 29, 53, .04);
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 700;
+            padding-bottom: 15px;
+            margin-bottom: 23px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 11px 13px;
+            color: var(--text);
+            background: white;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: .2s;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 164, 92, .12);
+        }
+
+        .helptext {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .errorlist {
+            list-style: none;
+            color: var(--red);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .field-errors {
+            color: var(--red);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            background: #e8f5ec;
+            color: #236b45;
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .notice {
+            display: flex;
+            gap: 12px;
+            background: #fbf7ec;
+            border: 1px solid #eee2c6;
+            border-radius: 9px;
+            padding: 14px;
+            margin-top: 24px;
+        }
+
+        .notice-icon {
+            color: #a47b32;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .notice p {
+            color: #79633a;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 44px;
+            padding: 11px 20px;
+            border-radius: 8px;
+            border: none;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #f0efe9;
+            color: var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: #e5e3db;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 13px 4%;
+            }
+
+            .container {
+                margin-top: 28px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .form-card {
+                padding: 22px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'core:home' %}" class="brand">
+        <img src="{% static 'images/LOGO_KARTAR.png' %}" alt="Logo BHAKTI AKSARA">
+        <span>
+            BHAKTI AKSARA
+            <small>KARANG TARUNA</small>
+        </span>
+    </a>
+
+    <a href="{% url 'donations:list' %}" class="nav-link">
+        Kembali ke Data Donasi
+    </a>
+</nav>
+
+<main class="container">
+
+    <section class="heading">
+        <p class="eyebrow">Administrasi Keuangan</p>
+        <h1>{{ page_title }}</h1>
+        <p class="subtitle">
+            Lengkapi informasi donasi dengan benar untuk menjaga
+            pencatatan keuangan kegiatan tetap tertib dan transparan.
+        </p>
+    </section>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="form-card">
+
+        <h2 class="section-title">Informasi Donasi</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="field-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-grid">
+
+                {% for field in form %}
+                    <div class="form-group {% if field.name == 'notes' %}full{% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span style="color:#c74747">*</span>
+                            {% endif %}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="helptext">
+                                {{ field.help_text }}
+                            </small>
+                        {% endif %}
+
+                        {% if field.errors %}
+                            <div class="field-errors">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="notice">
+                <span class="notice-icon">!</span>
+                <p>
+                    Data donasi merupakan informasi internal organisasi.
+                    Pastikan nominal, tanggal, program tujuan, dan status
+                    donasi telah diperiksa sebelum disimpan.
+                </p>
+            </div>
+
+            <div class="actions">
+                <a href="{% url 'donations:list' %}" class="btn btn-secondary">
+                    Batal
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    {{ button_text }}
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    © {% now "Y" %} Karang Taruna BHAKTI AKSARA. All Rights Reserved.
+</footer>
+
+</body>
+</html>

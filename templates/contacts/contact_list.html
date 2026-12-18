@@ -1,0 +1,561 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pesan Masuk | BHAKTI AKSARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101d35;
+            --navy-light: #1c2e4e;
+            --gold: #c9a45c;
+            --cream: #f7f5ef;
+            --white: #fff;
+            --text: #29354a;
+            --muted: #8490a1;
+            --border: #e9e7e1;
+            --green: #23845b;
+            --red: #c74747;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .navbar {
+            min-height: 75px;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 6%;
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .brand img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .brand small {
+            display: block;
+            color: #d5c08f;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #f0dfb8;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: 38px auto 65px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 23px;
+        }
+
+        .summary-card {
+            padding: 21px;
+            border-radius: 12px;
+            background: var(--white);
+            border: 1px solid var(--border);
+        }
+
+        .summary-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 9px;
+        }
+
+        .summary-card strong {
+            color: var(--navy);
+            font-size: 27px;
+        }
+
+        .summary-card.unread strong {
+            color: #ad853d;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .panel-header h2 {
+            color: var(--navy);
+            font-size: 16px;
+        }
+
+        .filters {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .search-input,
+        .filter-select {
+            min-height: 39px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 9px 11px;
+            background: white;
+            font-family: inherit;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .search-input {
+            width: 220px;
+        }
+
+        .search-input:focus,
+        .filter-select:focus {
+            border-color: var(--gold);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 9px 13px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-search {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-reset {
+            background: #f0efe9;
+            color: var(--navy);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #faf9f6;
+            padding: 14px 17px;
+            text-align: left;
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        td {
+            padding: 15px 17px;
+            border-top: 1px solid #f0eee9;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #fcfbf8;
+        }
+
+        .sender {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .email {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .subject {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .date {
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .unread {
+            background: #fff3d9;
+            color: #936516;
+        }
+
+        .read {
+            background: #e5f5ec;
+            color: var(--green);
+        }
+
+        .btn-detail {
+            background: #edf1f8;
+            color: var(--navy);
+        }
+
+        .empty-state {
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--navy);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            background: #e8f5ec;
+            color: var(--green);
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 13px 4%;
+            }
+
+            .container {
+                margin-top: 27px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-header {
+                align-items: flex-start;
+            }
+
+            .filters {
+                width: 100%;
+            }
+
+            .search-input {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'core:home' %}" class="brand">
+        <img src="{% static 'images/LOGO_KARTAR.png' %}" alt="Logo BHAKTI AKSARA">
+        <span>
+            BHAKTI AKSARA
+            <small>KARANG TARUNA</small>
+        </span>
+    </a>
+
+    <a href="{% url 'accounts:dashboard' %}" class="nav-link">
+        Kembali ke Dashboard
+    </a>
+</nav>
+
+<main class="container">
+
+    <section class="heading">
+        <div>
+            <p class="eyebrow">Administrasi Website</p>
+            <h1>Pesan Masuk</h1>
+            <p class="subtitle">
+                Kelola pertanyaan, kritik, dan saran dari pengunjung website.
+            </p>
+        </div>
+    </section>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Pesan Masuk</span>
+            <strong>{{ total_messages }}</strong>
+        </div>
+
+        <div class="summary-card unread">
+            <span>Pesan Belum Dibaca</span>
+            <strong>{{ unread_messages }}</strong>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>Daftar Pesan Pengunjung</h2>
+
+            <form method="GET" class="filters">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="search-input"
+                    placeholder="Cari nama, email, subjek..."
+                    value="{{ search }}"
+                >
+
+                <select name="status" class="filter-select">
+                    <option value="">Semua Pesan</option>
+                    <option value="unread" {% if selected_status == "unread" %}selected{% endif %}>
+                        Belum Dibaca
+                    </option>
+                    <option value="read" {% if selected_status == "read" %}selected{% endif %}>
+                        Sudah Dibaca
+                    </option>
+                </select>
+
+                <button type="submit" class="btn btn-search">
+                    Terapkan
+                </button>
+
+                {% if search or selected_status %}
+                    <a href="{% url 'contacts:list' %}" class="btn btn-reset">
+                        Reset
+                    </a>
+                {% endif %}
+
+            </form>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            {% if contact_messages %}
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Pengirim</th>
+                            <th>Subjek</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in contact_messages %}
+
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>
+                                    <span class="sender">
+                                        {{ item.name }}
+                                    </span>
+
+                                    <span class="email">
+                                        {{ item.email }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="subject">
+                                        {{ item.subject }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="date">
+                                        {{ item.created_at|date:"d M Y, H:i" }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if item.is_read %}
+                                        <span class="status read">
+                                            Sudah Dibaca
+                                        </span>
+                                    {% else %}
+                                        <span class="status unread">
+                                            Belum Dibaca
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <a
+                                        href="{% url 'contacts:detail' item.pk %}"
+                                        class="btn btn-detail"
+                                    >
+                                        Lihat Pesan
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <strong>Belum Ada Pesan</strong>
+
+                    {% if search or selected_status %}
+                        Tidak ditemukan pesan yang sesuai dengan filter.
+                    {% else %}
+                        Pesan dari pengunjung akan muncul di halaman ini.
+                    {% endif %}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © {% now "Y" %} Karang Taruna BHAKTI AKSARA. All Rights Reserved.
+</footer>
+
+</body>
+</html>

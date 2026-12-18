@@ -1,0 +1,1427 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galeri Dokumentasi | BHAKTI AKSARA</title>
+
+    <meta name="description" content="Dokumentasi kegiatan dan kebersamaan Karang Taruna BHAKTI AKSARA.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0b1b30;
+            --navy-light: #193653;
+            --gold: #c9a66b;
+            --gold-light: #e6d0a6;
+            --ivory: #f7f5f0;
+            --paper: #fffefa;
+            --ink: #1d2c3d;
+            --muted: #738091;
+            --line: #e9e4da;
+            --display: "Playfair Display", Georgia, serif;
+            --body: "Manrope", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: var(--body);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 78px;
+            padding: 12px 0;
+            background: rgba(255,254,250,.98);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 5px 25px rgba(11,27,48,.04);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand img {
+            width: 49px;
+            height: 49px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            line-height: 1.3;
+        }
+
+        .brand-name span {
+            color: #a9834d;
+        }
+
+        .brand-name small {
+            display: block;
+            margin-top: 3px;
+            color: #8993a0;
+            font-size: 7px;
+            letter-spacing: 2px;
+        }
+
+        .navbar-nav .nav-link {
+            padding: 10px 12px !important;
+            color: #354357;
+            font-size: 10px;
+            font-weight: 800;
+            transition: color .2s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #a17b48;
+        }
+
+        .nav-login {
+            display: inline-block;
+            padding: 11px 17px;
+            color: white;
+            background: var(--navy);
+            border: 1px solid var(--navy);
+            font-size: 9px;
+            font-weight: 800;
+            transition: .25s ease;
+        }
+
+        .nav-login:hover {
+            color: var(--navy);
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        .navbar-toggler {
+            border-color: var(--line);
+            border-radius: 2px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(201,166,107,.2);
+        }
+
+        /* HERO */
+
+        .gallery-hero {
+            position: relative;
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            background:
+                linear-gradient(110deg, rgba(5,16,30,.97), rgba(13,39,65,.85)),
+                var(--navy);
+        }
+
+        .gallery-hero::before,
+        .gallery-hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(230,208,166,.17);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .gallery-hero::before {
+            width: 430px;
+            height: 430px;
+            right: -100px;
+            top: -120px;
+            box-shadow:
+                0 0 0 35px rgba(230,208,166,.025),
+                0 0 0 75px rgba(230,208,166,.02);
+        }
+
+        .gallery-hero::after {
+            width: 190px;
+            height: 190px;
+            right: 22%;
+            bottom: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+
+        .hero-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            color: var(--gold-light);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .hero-label::before {
+            content: "";
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .gallery-hero h1 {
+            margin: 0;
+            color: white;
+            font-family: var(--display);
+            font-size: clamp(42px, 6vw, 68px);
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .gallery-hero h1 span {
+            color: var(--gold-light);
+        }
+
+        .gallery-hero p {
+            max-width: 560px;
+            margin: 20px 0 0;
+            color: rgba(255,255,255,.72);
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .hero-breadcrumb {
+            margin-top: 27px;
+            color: rgba(255,255,255,.55);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero-breadcrumb a {
+            color: var(--gold-light);
+        }
+
+        .hero-breadcrumb span {
+            margin: 0 9px;
+        }
+
+        /* MAIN CONTENT */
+
+        .gallery-main {
+            padding: 85px 0 110px;
+            background: var(--paper);
+        }
+
+        .section-label {
+            margin-bottom: 15px;
+            color: #a48659;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+        }
+
+        .section-title {
+            margin: 0;
+            color: var(--navy);
+            font-family: var(--display);
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .section-description {
+            max-width: 540px;
+            margin: 13px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* FILTER */
+
+        .filter-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 35px;
+            margin-bottom: 25px;
+            padding: 19px 22px;
+            background: var(--ivory);
+            border: 1px solid var(--line);
+        }
+
+        .filter-title {
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .filter-form {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .filter-form select {
+            min-width: 145px;
+            min-height: 39px;
+            padding: 8px 12px;
+            color: var(--ink);
+            background: white;
+            border: 1px solid #ded8cd;
+            border-radius: 2px;
+            outline: none;
+            font-family: var(--body);
+            font-size: 10px;
+        }
+
+        .filter-form select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,166,107,.13);
+        }
+
+        .filter-button {
+            min-height: 39px;
+            padding: 9px 17px;
+            color: white;
+            background: var(--navy);
+            border: 1px solid var(--navy);
+            font-size: 9px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .filter-button:hover {
+            color: var(--navy);
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        .reset-link {
+            padding: 9px 12px;
+            color: #8a7657;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .reset-link:hover {
+            color: var(--navy);
+        }
+
+        /* SUMMARY */
+
+        .gallery-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .gallery-summary strong {
+            color: var(--navy);
+        }
+
+        /* GALLERY GRID */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            min-width: 0;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--line);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(11,27,48,.10);
+        }
+
+        .gallery-image-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #eeeae2;
+        }
+
+        .gallery-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: transform .45s ease;
+            cursor: zoom-in;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.035);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background: rgba(11,27,48,.30);
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .zoom-symbol {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .gallery-info {
+            padding: 20px 21px 21px;
+        }
+
+        .gallery-year {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 6px 9px;
+            color: #8c7046;
+            background: #f3ecdf;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .gallery-info h3 {
+            margin: 0 0 9px;
+            color: var(--navy);
+            font-family: var(--display);
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .gallery-caption {
+            margin: 0;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .gallery-activity {
+            margin-top: 12px;
+            padding-top: 12px;
+            color: #9a815d;
+            border-top: 1px solid #f0ede7;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            padding: 65px 20px;
+            text-align: center;
+            background: var(--ivory);
+            border: 1px dashed #d9d0c1;
+        }
+
+        .empty-icon {
+            margin-bottom: 17px;
+            color: var(--gold);
+            font-size: 38px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 10px;
+            color: var(--navy);
+            font-family: var(--display);
+            font-size: 25px;
+        }
+
+        .empty-state p {
+            max-width: 420px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* ADMIN ACTION */
+
+        .admin-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 45px;
+            padding: 22px 25px;
+            background: #f8f6f1;
+            border: 1px solid var(--line);
+        }
+
+        .admin-action p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .admin-action strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--navy);
+            font-size: 11px;
+        }
+
+        .admin-button {
+            display: inline-block;
+            padding: 12px 17px;
+            color: white;
+            background: var(--navy);
+            border: 1px solid var(--navy);
+            font-size: 9px;
+            font-weight: 800;
+            transition: .25s ease;
+        }
+
+        .admin-button:hover {
+            color: var(--navy);
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 55px 0 20px;
+            color: white;
+            background: #071426;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .footer-brand img {
+            width: 53px;
+            height: 53px;
+            object-fit: contain;
+        }
+
+        .footer-brand strong {
+            color: white;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer-description {
+            max-width: 370px;
+            color: rgba(255,255,255,.56);
+            font-size: 10px;
+            line-height: 2;
+        }
+
+        .footer-heading {
+            margin: 5px 0 17px;
+            color: var(--gold-light);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+        }
+
+        .footer-link {
+            display: block;
+            width: fit-content;
+            margin-bottom: 11px;
+            color: rgba(255,255,255,.63);
+            font-size: 10px;
+            transition: color .2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 38px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            color: rgba(255,255,255,.4);
+            font-size: 8px;
+        }
+
+        /* IMAGE MODAL */
+
+        .image-modal {
+            position: fixed;
+            z-index: 3000;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(3,10,20,.94);
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .modal-content-image {
+            display: block;
+            max-width: min(100%, 1100px);
+            max-height: 85vh;
+            object-fit: contain;
+            box-shadow: 0 15px 55px rgba(0,0,0,.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 27px;
+            width: 43px;
+            height: 43px;
+            color: white;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        .modal-caption {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            right: 20px;
+            color: rgba(255,255,255,.8);
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .gallery-main {
+                padding: 70px 0 85px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar {
+                min-height: 68px;
+            }
+
+            .brand img {
+                width: 43px;
+                height: 43px;
+            }
+
+            .brand-name {
+                font-size: 11px;
+            }
+
+            .gallery-hero {
+                min-height: 330px;
+            }
+
+            .hero-content {
+                padding-top: 65px;
+                padding-bottom: 65px;
+            }
+
+            .gallery-hero h1 {
+                font-size: 43px;
+            }
+
+            .gallery-main {
+                padding: 60px 0 75px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .gallery-image-wrap {
+                aspect-ratio: 4 / 3;
+            }
+
+            .filter-panel {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 17px;
+            }
+
+            .filter-form {
+                width: 100%;
+            }
+
+            .filter-form select {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .admin-action {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+
+        <div class="container">
+
+            <a class="brand" href="{% url 'core:home' %}">
+
+                <img
+                    src="{% static 'images/LOGO_KARTAR.png' %}"
+                    alt="Logo BHAKTI AKSARA"
+                >
+
+                <div class="brand-name">
+                    BHAKTI <span>AKSARA</span>
+                    <small>KARANG TARUNA</small>
+                </div>
+
+            </a>
+
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Buka navigasi"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'core:home' %}">
+                            BERANDA
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'core:home' %}#tentang">
+                            TENTANG
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'core:home' %}#program">
+                            PROGRAM
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'core:home' %}#artikel">
+                            ARTIKEL
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'gallery:public' %}">
+                            GALERI
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contacts:create' %}">
+                            KONTAK
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+
+                        {% if user.is_authenticated %}
+
+                            <a class="nav-login" href="{% url 'accounts:dashboard' %}">
+                                DASHBOARD ↗
+                            </a>
+
+                        {% else %}
+
+                            <a class="nav-login" href="{% url 'accounts:login' %}">
+                                LOGIN ↗
+                            </a>
+
+                        {% endif %}
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="gallery-hero">
+
+        <div class="container hero-content">
+
+            <div class="hero-label">
+                DOKUMENTASI KEGIATAN
+            </div>
+
+            <h1>
+                Galeri <span>Kegiatan.</span>
+            </h1>
+
+            <p>
+                Setiap kegiatan menyimpan cerita, kebersamaan, dan
+                semangat pengabdian. Inilah dokumentasi perjalanan
+                keluarga besar Karang Taruna BHAKTI AKSARA.
+            </p>
+
+            <div class="hero-breadcrumb">
+                <a href="{% url 'core:home' %}">BERANDA</a>
+                <span>/</span>
+                GALERI
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN GALLERY -->
+
+    <main class="gallery-main">
+
+        <div class="container">
+
+            <div class="section-label">
+                ARSIP DOKUMENTASI
+            </div>
+
+            <div class="row align-items-end g-3">
+
+                <div class="col-lg-8">
+
+                    <h2 class="section-title">
+                        Momen yang Menjadi<br>
+                        Bagian dari Perjalanan.
+                    </h2>
+
+                    <p class="section-description">
+                        Kumpulan dokumentasi kegiatan, kebersamaan,
+                        dan kontribusi Karang Taruna BHAKTI AKSARA
+                        dalam kehidupan bermasyarakat.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+
+                    <span class="section-description">
+
+                        {% if selected_year %}
+                            Dokumentasi tahun {{ selected_year }}
+                        {% else %}
+                            Seluruh dokumentasi kegiatan
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILTER TAHUN -->
+
+            <div class="filter-panel">
+
+                <div class="filter-title">
+                    FILTER DOKUMENTASI
+                </div>
+
+                <form method="get" class="filter-form">
+
+                    <select name="year" aria-label="Pilih tahun dokumentasi">
+
+                        <option value="">Semua Tahun</option>
+
+                        {% for year in years %}
+
+                            <option
+                                value="{{ year }}"
+                                {% if selected_year == year|stringformat:"s" %}selected{% endif %}
+                            >
+                                {{ year }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <button type="submit" class="filter-button">
+                        TERAPKAN FILTER
+                    </button>
+
+                    {% if selected_year %}
+
+                        <a
+                            href="{% url 'gallery:public' %}"
+                            class="reset-link"
+                        >
+                            RESET
+                        </a>
+
+                    {% endif %}
+
+                </form>
+
+            </div>
+
+
+            <!-- SUMMARY JUMLAH DOKUMENTASI -->
+
+            <div class="gallery-summary">
+
+                <span>
+                    Menampilkan
+                    <strong>{{ galleries|length }}</strong>
+                    dokumentasi
+                </span>
+
+                {% if selected_year %}
+
+                    <span>
+                        Tahun kegiatan: <strong>{{ selected_year }}</strong>
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DAFTAR FOTO -->
+
+            {% if galleries %}
+
+                <div class="gallery-grid">
+
+                    {% for gallery in galleries %}
+
+                        <article class="gallery-item">
+
+                            <div class="gallery-image-wrap">
+
+                                {% if gallery.image %}
+
+                                    <img
+                                        src="{{ gallery.image.url }}"
+                                        alt="{{ gallery.title }}"
+                                        class="gallery-image"
+                                        loading="lazy"
+                                        data-full-image="{{ gallery.image.url }}"
+                                        data-image-title="{{ gallery.title }}"
+                                    >
+
+                                    <div class="image-overlay">
+                                        <span class="zoom-symbol">+</span>
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="d-flex justify-content-center align-items-center h-100">
+                                        <span class="text-secondary small">
+                                            Foto belum tersedia
+                                        </span>
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="gallery-info">
+
+                                <span class="gallery-year">
+                                    {{ gallery.year }}
+                                </span>
+
+                                <h3>
+                                    {{ gallery.title }}
+                                </h3>
+
+                                {% if gallery.caption %}
+
+                                    <p class="gallery-caption">
+                                        {{ gallery.caption|linebreaksbr }}
+                                    </p>
+
+                                {% else %}
+
+                                    <p class="gallery-caption">
+                                        Dokumentasi kegiatan Karang Taruna BHAKTI AKSARA.
+                                    </p>
+
+                                {% endif %}
+
+                                {% if gallery.activity %}
+
+                                    <div class="gallery-activity">
+                                        KEGIATAN: {{ gallery.activity.title }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">◇</div>
+
+                    <h3>Belum Ada Dokumentasi</h3>
+
+                    <p>
+
+                        {% if selected_year %}
+
+                            Belum terdapat dokumentasi galeri pada tahun
+                            {{ selected_year }}. Silakan pilih tahun lainnya.
+
+                        {% else %}
+
+                            Dokumentasi kegiatan BHAKTI AKSARA belum tersedia.
+                            Silakan kunjungi kembali halaman ini nanti.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- AKSES ADMIN -->
+
+            {% if user.is_authenticated and is_admin %}
+
+                <div class="admin-action">
+
+                    <div>
+
+                        <strong>
+                            Pengelolaan Dokumentasi
+                        </strong>
+
+                        <p>
+                            Anda masuk sebagai Admin. Kelola dokumentasi
+                            melalui halaman pengelolaan galeri.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="{% url 'gallery:list' %}"
+                        class="admin-button"
+                    >
+                        KELOLA GALERI ↗
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-5">
+
+                    <div class="footer-brand">
+
+                        <img
+                            src="{% static 'images/LOGO_KARTAR.png' %}"
+                            alt="Logo BHAKTI AKSARA"
+                        >
+
+                        <strong>BHAKTI AKSARA</strong>
+
+                    </div>
+
+                    <p class="footer-description">
+                        Karang Taruna BHAKTI AKSARA merupakan wadah
+                        kebersamaan generasi muda untuk mengabdi,
+                        berkarya, dan peduli terhadap masyarakat.
+                    </p>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <h5 class="footer-heading">
+                        NAVIGASI
+                    </h5>
+
+                    <a class="footer-link" href="{% url 'core:home' %}">
+                        Beranda
+                    </a>
+
+                    <a class="footer-link" href="{% url 'gallery:public' %}">
+                        Galeri
+                    </a>
+
+                    <a class="footer-link" href="{% url 'contacts:create' %}">
+                        Kontak
+                    </a>
+
+                </div>
+
+
+                <div class="col-6 col-lg-4">
+
+                    <h5 class="footer-heading">
+                        MEDIA SOSIAL
+                    </h5>
+
+                    <a
+                        class="footer-link"
+                        href="https://www.instagram.com/cintaanakyatim.id/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Instagram
+                    </a>
+
+                    <a
+                        class="footer-link"
+                        href="https://www.tiktok.com/@kt_bhaktiaksara"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        TikTok
+                    </a>
+
+                    <a
+                        class="footer-link"
+                        href="https://www.youtube.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        YouTube
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    © {% now "Y" %} Karang Taruna BHAKTI AKSARA.
+                    Seluruh hak cipta dilindungi.
+                </span>
+
+                <span>
+                    BERSAMA MENGABDI, BERKARYA, DAN PEDULI.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- IMAGE PREVIEW MODAL -->
+
+    <div
+        class="image-modal"
+        id="imageModal"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Pratinjau foto dokumentasi"
+    >
+
+        <button
+            type="button"
+            class="modal-close"
+            id="modalClose"
+            aria-label="Tutup gambar"
+        >
+            &times;
+        </button>
+
+        <img
+            src=""
+            alt=""
+            class="modal-content-image"
+            id="modalImage"
+        >
+
+        <div class="modal-caption" id="modalCaption"></div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const modal = document.getElementById("imageModal");
+            const modalImage = document.getElementById("modalImage");
+            const modalCaption = document.getElementById("modalCaption");
+            const closeButton = document.getElementById("modalClose");
+
+            const galleryImages = document.querySelectorAll(
+                ".gallery-image"
+            );
+
+            let previouslyFocusedElement = null;
+
+
+            // BUKA MODAL
+
+            function openModal(image) {
+
+                const fullImage = image.dataset.fullImage;
+                const imageTitle = image.dataset.imageTitle;
+
+                if (!fullImage) {
+                    return;
+                }
+
+                previouslyFocusedElement = document.activeElement;
+
+                modalImage.src = fullImage;
+
+                modalImage.alt = imageTitle || "Dokumentasi BHAKTI AKSARA";
+
+                modalCaption.textContent = imageTitle || "";
+
+                modal.classList.add("active");
+
+                modal.setAttribute("aria-hidden", "false");
+
+                document.body.style.overflow = "hidden";
+
+                closeButton.focus();
+
+            }
+
+
+            // TUTUP MODAL
+
+            function closeModal() {
+
+                if (!modal.classList.contains("active")) {
+                    return;
+                }
+
+                modal.classList.remove("active");
+
+                modal.setAttribute("aria-hidden", "true");
+
+                modalImage.src = "";
+
+                modalCaption.textContent = "";
+
+                document.body.style.overflow = "";
+
+                if (previouslyFocusedElement) {
+                    previouslyFocusedElement.focus();
+                }
+
+            }
+
+
+            // EVENT FOTO GALERI
+
+            galleryImages.forEach(function (image) {
+
+                image.addEventListener("click", function () {
+                    openModal(image);
+                });
+
+                image.addEventListener("keydown", function (event) {
+
+                    if (event.key === "Enter" || event.key === " ") {
+
+                        event.preventDefault();
+
+                        openModal(image);
+
+                    }
+
+                });
+
+                image.setAttribute("tabindex", "0");
+
+                image.setAttribute("role", "button");
+
+                image.setAttribute(
+                    "aria-label",
+                    "Lihat foto " + (image.dataset.imageTitle || "dokumentasi")
+                );
+
+            });
+
+
+            // TOMBOL TUTUP
+
+            closeButton.addEventListener("click", closeModal);
+
+
+            // KLIK AREA LUAR GAMBAR
+
+            modal.addEventListener("click", function (event) {
+
+                if (event.target === modal) {
+                    closeModal();
+                }
+
+            });
+
+
+            // TOMBOL ESCAPE
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
