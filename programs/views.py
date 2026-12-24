@@ -1,15 +1,18 @@
-
 import logging
 from functools import wraps
 
-from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.db.models import Count, Q
 from django.db.models.deletion import ProtectedError
+from django.shortcuts import get_object_or_404, redirect, render
 
-from .models import Program
+from gallery.models import Gallery
+
 from .forms import ProgramForm
+from .models import Activity, Program
 
 
 logger = logging.getLogger(__name__)
@@ -44,40 +47,87 @@ def admin_required(view_func):
     return wrapper
 
 
-@admin_required
-def program_list(request):
+def _filter_programs(request, queryset):
     """
-    Menampilkan daftar program dengan filter tahun dan status.
+    Helper bersama untuk pencarian, filter tahun, filter status,
+    dan pengurutan daftar program.
     """
-
-    programs = Program.objects.all().order_by(
-        "-year",
-        "-created_at"
-    )
-
+    search_query = request.GET.get("q", "").strip()
     selected_year = request.GET.get("year", "").strip()
     selected_status = request.GET.get("status", "").strip()
+    selected_sort = request.GET.get("sort", "newest").strip()
 
-    # Filter berdasarkan tahun pelaksanaan.
+    if search_query:
+        queryset = queryset.filter(
+            Q(name__icontains=search_query)
+            | Q(description__icontains=search_query)
+            | Q(target__icontains=search_query)
+        )
+
     if selected_year.isdigit():
-        programs = programs.filter(
-            year=int(selected_year)
-        )
+        year_int = int(selected_year)
+        if 2000 <= year_int <= 2100:
+            queryset = queryset.filter(year=year_int)
+        else:
+            selected_year = ""
+    else:
+        selected_year = ""
 
-    # Validasi pilihan status.
-    valid_statuses = [
-        choice[0] for choice in Program.STATUS_CHOICES
-    ]
-
-    # Filter berdasarkan status program.
+    valid_statuses = {choice[0] for choice in Program.STATUS_CHOICES}
     if selected_status in valid_statuses:
-        programs = programs.filter(
-            status=selected_status
-        )
+        queryset = queryset.filter(status=selected_status)
     else:
         selected_status = ""
 
-    # Mengambil daftar tahun untuk pilihan filter.
+    sort_options = {
+        "newest": ("-year", "-created_at"),
+        "oldest": ("year", "created_at"),
+        "name": ("name", "-year"),
+    }
+    if selected_sort not in sort_options:
+        selected_sort = "newest"
+
+    queryset = queryset.order_by(*sort_options[selected_sort])
+
+    query_params = request.GET.copy()
+    query_params.pop("page", None)
+
+    return queryset, {
+        "search_query": search_query,
+        "selected_year": selected_year,
+        "selected_status": selected_status,
+        "selected_sort": selected_sort,
+        "query_string": query_params.urlencode(),
+    }
+
+
+def _get_program_summary():
+    """
+    Ringkasan statistik program dalam satu query agregasi.
+    """
+    return Program.objects.aggregate(
+        total=Count("id"),
+        planned=Count("id", filter=Q(status="planned")),
+        ongoing=Count("id", filter=Q(status="ongoing")),
+        completed=Count("id", filter=Q(status="completed")),
+    )
+
+
+def program_public_list(request):
+    """
+    Halaman katalog program publik yang dapat diakses pengunjung tanpa login.
+    Mendukung pencarian, filter tahun & status, pengurutan, dan pagination.
+    """
+    base_qs = Program.objects.annotate(
+        activity_count=Count("activities", distinct=True),
+        gallery_count=Count("activities__gallery_items", distinct=True),
+    )
+
+    filtered_programs, filter_ctx = _filter_programs(request, base_qs)
+
+    paginator = Paginator(filtered_programs, 6)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
     years = (
         Program.objects
         .order_by("-year")
@@ -86,17 +136,111 @@ def program_list(request):
     )
 
     context = {
-        "programs": programs,
-        "total_programs": Program.objects.count(),
+        "programs": page_obj,
+        "page_obj": page_obj,
+        "filtered_count": paginator.count,
         "years": years,
-        "selected_year": selected_year,
-        "selected_status": selected_status,
+        "status_choices": Program.STATUS_CHOICES,
+        "status_summary": _get_program_summary(),
+        "total_activities": Activity.objects.count(),
+        "is_admin": is_admin(request.user),
+        **filter_ctx,
+    }
+
+    return render(
+        request,
+        "programs/program_public_list.html",
+        context,
+    )
+
+
+def program_detail(request, slug):
+    """
+    Halaman detail program publik lengkap dengan daftar aktivitas
+    dan dokumentasi galeri yang terhubung dengan program tersebut.
+    """
+    program = get_object_or_404(
+        Program.objects.annotate(
+            activity_count=Count("activities", distinct=True),
+            gallery_count=Count("activities__gallery_items", distinct=True),
+        ),
+        slug=slug,
+    )
+
+    activities = (
+        program.activities
+        .prefetch_related("gallery_items")
+        .order_by("-date", "-created_at")
+    )
+
+    gallery_items = (
+        Gallery.objects
+        .filter(activity__program=program)
+        .select_related("activity", "uploaded_by")
+        .order_by("-year", "-created_at")
+    )
+
+    related_programs = (
+        Program.objects
+        .exclude(pk=program.pk)
+        .annotate(activity_count=Count("activities", distinct=True))
+        .order_by("-year", "-created_at")[:3]
+    )
+
+    context = {
+        "program": program,
+        "activities": activities,
+        "gallery_items": gallery_items[:12],
+        "total_gallery_count": program.gallery_count,
+        "related_programs": related_programs,
+        "is_admin": is_admin(request.user),
+    }
+
+    return render(
+        request,
+        "programs/program_detail.html",
+        context,
+    )
+
+
+@admin_required
+def program_list(request):
+    """
+    Menampilkan daftar pengelolaan program (Admin) dengan pencarian,
+    filter tahun & status, serta pagination.
+    """
+    base_qs = Program.objects.annotate(
+        activity_count=Count("activities", distinct=True),
+    )
+
+    filtered_programs, filter_ctx = _filter_programs(request, base_qs)
+
+    paginator = Paginator(filtered_programs, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    years = (
+        Program.objects
+        .order_by("-year")
+        .values_list("year", flat=True)
+        .distinct()
+    )
+
+    status_summary = _get_program_summary()
+
+    context = {
+        "programs": page_obj,
+        "page_obj": page_obj,
+        "filtered_count": paginator.count,
+        "total_programs": status_summary["total"],
+        "status_summary": status_summary,
+        "years": years,
+        **filter_ctx,
     }
 
     return render(
         request,
         "programs/program_list.html",
-        context
+        context,
     )
 
 
