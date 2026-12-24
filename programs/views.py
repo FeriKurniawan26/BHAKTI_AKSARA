@@ -8,9 +8,11 @@ from django.core.paginator import Paginator
 from django.db.models import Count, Q
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
 from gallery.models import Gallery
 
+from .activity_forms import ActivityForm
 from .forms import ProgramForm
 from .models import Activity, Program
 
@@ -29,8 +31,8 @@ def is_admin(user):
 
 def admin_required(view_func):
     """
-    Membatasi akses pengelolaan program hanya untuk Admin.
-    Pengguna biasa tidak dapat mengelola program.
+    Membatasi akses pengelolaan program & aktivitas hanya untuk Admin.
+    Pengguna biasa tidak dapat mengelola program maupun aktivitas.
     """
 
     @login_required
@@ -112,6 +114,10 @@ def _get_program_summary():
         completed=Count("id", filter=Q(status="completed")),
     )
 
+
+# =========================================================
+# KATALOG & DETAIL PROGRAM PUBLIK
+# =========================================================
 
 def program_public_list(request):
     """
@@ -202,6 +208,10 @@ def program_detail(request, slug):
         context,
     )
 
+
+# =========================================================
+# PENGELOLAAN PROGRAM (ADMIN)
+# =========================================================
 
 @admin_required
 def program_list(request):
@@ -402,4 +412,241 @@ def program_delete(request, slug):
         request,
         "programs/program_confirm_delete.html",
         context
+    )
+
+
+# =========================================================
+# PENGELOLAAN AKTIVITAS (ADMIN - DI LUAR DJANGO ADMIN)
+# =========================================================
+
+@admin_required
+def activity_list(request):
+    """
+    Menampilkan seluruh aktivitas dengan pencarian, filter program,
+    filter tahun pelaksanaan, pengurutan, dan pagination.
+    """
+    activities = (
+        Activity.objects
+        .select_related("program")
+        .annotate(gallery_count=Count("gallery_items", distinct=True))
+    )
+
+    program_options = list(
+        Program.objects.order_by("-year", "name").only("name", "slug", "year")
+    )
+    valid_program_slugs = {item.slug for item in program_options}
+
+    search_query = request.GET.get("q", "").strip()
+    selected_program = request.GET.get("program", "").strip()
+    selected_year = request.GET.get("year", "").strip()
+    selected_sort = request.GET.get("sort", "newest").strip()
+
+    if search_query:
+        activities = activities.filter(
+            Q(title__icontains=search_query)
+            | Q(description__icontains=search_query)
+            | Q(location__icontains=search_query)
+            | Q(program__name__icontains=search_query)
+        )
+
+    if selected_program in valid_program_slugs:
+        activities = activities.filter(program__slug=selected_program)
+    else:
+        selected_program = ""
+
+    if selected_year.isdigit():
+        year_int = int(selected_year)
+        if 2000 <= year_int <= 2100:
+            activities = activities.filter(date__year=year_int)
+        else:
+            selected_year = ""
+    else:
+        selected_year = ""
+
+    sort_options = {
+        "newest": ("-date", "-created_at"),
+        "oldest": ("date", "created_at"),
+        "title": ("title", "-date"),
+    }
+    if selected_sort not in sort_options:
+        selected_sort = "newest"
+
+    activities = activities.order_by(*sort_options[selected_sort])
+
+    paginator = Paginator(activities, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    query_params = request.GET.copy()
+    query_params.pop("page", None)
+
+    years = [
+        d.year for d in Activity.objects.dates("date", "year", order="DESC")
+    ]
+
+    current_year = timezone.localdate().year
+
+    context = {
+        "activities": page_obj,
+        "page_obj": page_obj,
+        "filtered_count": paginator.count,
+        "total_activities": Activity.objects.count(),
+        "this_year_activities": Activity.objects.filter(date__year=current_year).count(),
+        "total_programs": len(program_options),
+        "total_linked_photos": Gallery.objects.filter(activity__isnull=False).count(),
+        "current_year": current_year,
+        "program_options": program_options,
+        "years": years,
+        "search_query": search_query,
+        "selected_program": selected_program,
+        "selected_year": selected_year,
+        "selected_sort": selected_sort,
+        "query_string": query_params.urlencode(),
+    }
+
+    return render(
+        request,
+        "programs/activity_list.html",
+        context,
+    )
+
+
+@admin_required
+def activity_create(request):
+    """
+    Menambahkan aktivitas baru ke dalam suatu program.
+    Mendukung query ?program=<slug> untuk memilih program secara otomatis.
+    """
+    if request.method == "POST":
+        form = ActivityForm(request.POST)
+
+        if form.is_valid():
+            activity = form.save()
+            messages.success(
+                request,
+                f'Aktivitas "{activity.title}" berhasil ditambahkan ke program "{activity.program.name}".',
+            )
+            return redirect("programs:activity_list")
+
+        messages.error(
+            request,
+            "Aktivitas gagal ditambahkan. Periksa kembali formulir.",
+        )
+    else:
+        initial = {}
+        program_slug = request.GET.get("program", "").strip()
+        if program_slug:
+            preselected = Program.objects.filter(slug=program_slug).first()
+            if preselected:
+                initial["program"] = preselected
+        form = ActivityForm(initial=initial)
+
+    context = {
+        "form": form,
+        "page_title": "Tambah Aktivitas",
+        "page_subtitle": "Catat rangkaian kegiatan baru di bawah program BHAKTI AKSARA.",
+        "button_text": "Simpan Aktivitas",
+    }
+
+    return render(
+        request,
+        "programs/activity_form.html",
+        context,
+    )
+
+
+@admin_required
+def activity_update(request, pk):
+    """
+    Memperbarui data aktivitas berdasarkan ID.
+    """
+    activity = get_object_or_404(
+        Activity.objects.select_related("program"),
+        pk=pk,
+    )
+
+    if request.method == "POST":
+        form = ActivityForm(request.POST, instance=activity)
+
+        if form.is_valid():
+            updated_activity = form.save()
+            messages.success(
+                request,
+                f'Aktivitas "{updated_activity.title}" berhasil diperbarui.',
+            )
+            return redirect("programs:activity_list")
+
+        messages.error(
+            request,
+            "Aktivitas gagal diperbarui. Periksa kembali formulir.",
+        )
+    else:
+        form = ActivityForm(instance=activity)
+
+    context = {
+        "form": form,
+        "activity": activity,
+        "page_title": "Edit Aktivitas",
+        "page_subtitle": f'Perbarui rincian pelaksanaan untuk "{activity.title}".',
+        "button_text": "Simpan Perubahan",
+    }
+
+    return render(
+        request,
+        "programs/activity_form.html",
+        context,
+    )
+
+
+@admin_required
+def activity_delete(request, pk):
+    """
+    Menghapus aktivitas melalui konfirmasi GET lalu eksekusi POST.
+    Foto galeri yang terhubung tetap aman (tautan aktivitas diset NULL).
+    """
+    activity = get_object_or_404(
+        Activity.objects.select_related("program").annotate(
+            gallery_count=Count("gallery_items", distinct=True)
+        ),
+        pk=pk,
+    )
+
+    if request.method == "POST":
+        activity_title = activity.title
+        gallery_count = activity.gallery_count
+
+        try:
+            activity.delete()
+            if gallery_count > 0:
+                messages.success(
+                    request,
+                    (
+                        f'Aktivitas "{activity_title}" berhasil dihapus. '
+                        f'{gallery_count} foto galeri tetap tersimpan tanpa tautan aktivitas.'
+                    ),
+                )
+            else:
+                messages.success(
+                    request,
+                    f'Aktivitas "{activity_title}" berhasil dihapus.',
+                )
+        except Exception:
+            logger.exception(
+                "Terjadi kesalahan saat menghapus aktivitas: %s",
+                activity_title,
+            )
+            messages.error(
+                request,
+                "Terjadi kesalahan saat menghapus aktivitas. Silakan coba kembali.",
+            )
+
+        return redirect("programs:activity_list")
+
+    context = {
+        "activity": activity,
+    }
+
+    return render(
+        request,
+        "programs/activity_confirm_delete.html",
+        context,
     )

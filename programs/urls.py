@@ -14,6 +14,29 @@ urlpatterns = [
         name="public"
     ),
 
+    # <--- TAMBAHAN BARU: Manajemen Aktivitas khusus Admin (wajib di atas <slug:slug>/)
+    path(
+        "aktivitas/",
+        views.activity_list,
+        name="activity_list"
+    ),
+    path(
+        "aktivitas/tambah/",
+        views.activity_create,
+        name="activity_create"
+    ),
+    path(
+        "aktivitas/<int:pk>/edit/",
+        views.activity_update,
+        name="activity_update"
+    ),
+    path(
+        "aktivitas/<int:pk>/hapus/",
+        views.activity_delete,
+        name="activity_delete"
+    ),
+    # <--- AKHIR TAMBAHAN BARU
+
     # Daftar dan pengelolaan program (Admin)
     path(
         "",

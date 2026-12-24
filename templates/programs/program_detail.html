@@ -347,7 +347,12 @@
                     <div class="ba-kicker-dark mb-1">01 &nbsp; Rangkaian Kegiatan</div>
                     <h2 class="ba-serif h3 fw-bold mb-0" style="color: var(--ba-navy);">Aktivitas Terkait</h2>
                 </div>
-                <span class="small fw-semibold" style="color: var(--ba-muted);">{{ program.activity_count }} aktivitas terdata</span>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="small fw-semibold" style="color: var(--ba-muted);">{{ program.activity_count }} aktivitas terdata</span>
+                    {% if is_admin %}
+                        <a href="{% url 'programs:activity_create' %}?program={{ program.slug }}" class="btn btn-sm ba-btn-gold">+ Tambah Aktivitas</a>
+                    {% endif %}
+                </div>
             </div>
 
             {% if activities %}
