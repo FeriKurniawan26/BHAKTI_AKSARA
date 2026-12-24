@@ -1,14 +1,17 @@
-
 import logging
 from functools import wraps
 
-from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.shortcuts import get_object_or_404, redirect, render
 
-from .models import Gallery
+from programs.models import Activity, Program
+
 from .forms import GalleryForm
+from .models import Gallery
 
 
 logger = logging.getLogger(__name__)
@@ -50,7 +53,7 @@ def admin_required(view_func):
 
 
 # =========================================================
-# UTILITAS FILE GAMBAR
+# UTILITAS FILE GAMBAR & FILTER
 # =========================================================
 
 def delete_gallery_image(image_name, storage):
@@ -77,6 +80,183 @@ def delete_gallery_image(image_name, storage):
         return False
 
 
+def _filter_galleries(request, queryset):
+    """
+    Helper bersama untuk pencarian, filter program, aktivitas,
+    tahun, dan pengurutan dokumentasi galeri.
+    """
+
+    program_options = list(
+        Program.objects.order_by("-year", "name")
+    )
+    valid_program_map = {prog.slug: prog for prog in program_options}
+
+    search_query = request.GET.get("q", "").strip()
+    selected_program = request.GET.get("program", "").strip()
+    selected_activity = request.GET.get("activity", "").strip()
+    selected_year = request.GET.get("year", "").strip()
+    selected_sort = request.GET.get("sort", "newest").strip()
+
+    active_program_obj = None
+    if selected_program in valid_program_map:
+        active_program_obj = valid_program_map[selected_program]
+        queryset = queryset.filter(activity__program__slug=selected_program)
+    elif selected_program == "tanpa-program":
+        queryset = queryset.filter(activity__isnull=True)
+    else:
+        selected_program = ""
+
+    activity_qs = (
+        Activity.objects
+        .select_related("program")
+        .order_by("-date", "title")
+    )
+    if active_program_obj is not None:
+        activity_qs = activity_qs.filter(program=active_program_obj)
+    elif selected_program == "tanpa-program":
+        activity_qs = Activity.objects.none()
+
+    activity_options = list(activity_qs)
+    valid_activity_map = {str(act.pk): act for act in activity_options}
+
+    active_activity_obj = None
+    if selected_activity in valid_activity_map:
+        active_activity_obj = valid_activity_map[selected_activity]
+        queryset = queryset.filter(activity_id=active_activity_obj.pk)
+    else:
+        selected_activity = ""
+
+    if search_query:
+        queryset = queryset.filter(
+            Q(title__icontains=search_query)
+            | Q(caption__icontains=search_query)
+            | Q(activity__title__icontains=search_query)
+            | Q(activity__location__icontains=search_query)
+            | Q(activity__program__name__icontains=search_query)
+        )
+
+    if selected_year.isdigit():
+        year_int = int(selected_year)
+        if 1900 <= year_int <= 2100:
+            queryset = queryset.filter(year=year_int)
+        else:
+            selected_year = ""
+    else:
+        selected_year = ""
+
+    sort_options = {
+        "newest": ("-year", "-created_at"),
+        "oldest": ("year", "created_at"),
+        "title": ("title", "-year", "-created_at"),
+    }
+    if selected_sort not in sort_options:
+        selected_sort = "newest"
+
+    queryset = queryset.order_by(*sort_options[selected_sort])
+
+    query_params = request.GET.copy()
+    query_params.pop("page", None)
+
+    query_params_no_view = query_params.copy()
+    query_params_no_view.pop("view", None)
+
+    has_active_filters = bool(
+        search_query
+        or selected_program
+        or selected_activity
+        or selected_year
+        or selected_sort != "newest"
+    )
+
+    return queryset, {
+        "program_options": program_options,
+        "activity_options": activity_options,
+        "active_program_obj": active_program_obj,
+        "active_activity_obj": active_activity_obj,
+        "search_query": search_query,
+        "selected_program": selected_program,
+        "selected_activity": selected_activity,
+        "selected_year": selected_year,
+        "selected_sort": selected_sort,
+        "query_string": query_params.urlencode(),
+        "query_string_no_view": query_params_no_view.urlencode(),
+        "has_active_filters": has_active_filters,
+    }
+
+
+def _build_gallery_albums(galleries):
+    """
+    Mengelompokkan foto galeri berdasarkan program induknya.
+    Foto yang belum dikaitkan dengan aktivitas masuk ke Dokumentasi Umum.
+    """
+
+    album_map = {}
+
+    for item in galleries:
+        program = (
+            item.activity.program
+            if item.activity_id and item.activity.program_id
+            else None
+        )
+
+        if program is not None:
+            key = ("program", program.pk)
+            if key not in album_map:
+                album_map[key] = {
+                    "key": program.slug,
+                    "title": program.name,
+                    "subtitle": program.get_status_display(),
+                    "description": program.description,
+                    "program": program,
+                    "is_unlinked": False,
+                    "count": 0,
+                    "years": set(),
+                    "photos": [],
+                    "latest_year": item.year,
+                }
+        else:
+            key = ("unlinked", 0)
+            if key not in album_map:
+                album_map[key] = {
+                    "key": "tanpa-program",
+                    "title": "Dokumentasi Umum",
+                    "subtitle": "Kegiatan Umum",
+                    "description": (
+                        "Kumpulan foto dokumentasi yang belum dikaitkan "
+                        "dengan program tertentu."
+                    ),
+                    "program": None,
+                    "is_unlinked": True,
+                    "count": 0,
+                    "years": set(),
+                    "photos": [],
+                    "latest_year": item.year,
+                }
+
+        album = album_map[key]
+        album["count"] += 1
+        album["years"].add(item.year)
+        if item.year > album["latest_year"]:
+            album["latest_year"] = item.year
+        if len(album["photos"]) < 4:
+            album["photos"].append(item)
+
+    albums = []
+    for album in album_map.values():
+        min_year = min(album["years"])
+        max_year = max(album["years"])
+        album["year_label"] = (
+            str(max_year) if min_year == max_year else f"{min_year}–{max_year}"
+        )
+        del album["years"]
+        albums.append(album)
+
+    albums.sort(
+        key=lambda a: (a["is_unlinked"], -a["latest_year"], a["title"].lower())
+    )
+    return albums
+
+
 # =========================================================
 # GALERI PUBLIK
 # =========================================================
@@ -84,34 +264,61 @@ def delete_gallery_image(image_name, storage):
 def gallery_public(request):
     """
     Menampilkan dokumentasi galeri kepada seluruh pengunjung.
-    Tidak perlu login untuk melihat galeri.
+    Mendukung pencarian, filter program/aktivitas/tahun,
+    pengurutan, mode tampilan grid & album, serta pagination.
     """
 
-    galleries = (
-        Gallery.objects
-        .select_related("activity", "uploaded_by")
-        .order_by("-year", "-created_at")
+    base_qs = Gallery.objects.select_related(
+        "activity",
+        "activity__program",
+        "uploaded_by",
     )
 
-    selected_year = request.GET.get("year", "").strip()
+    filtered_galleries, filter_ctx = _filter_galleries(request, base_qs)
 
-    if selected_year.isdigit():
-        galleries = galleries.filter(
-            year=int(selected_year)
-        )
+    selected_view = request.GET.get("view", "grid").strip().lower()
+    if selected_view not in {"grid", "album"}:
+        selected_view = "grid"
 
-    years = (
+    albums = []
+    if selected_view == "album":
+        albums = _build_gallery_albums(filtered_galleries)
+        paginator = Paginator(filtered_galleries, 12)
+        page_obj = paginator.get_page(request.GET.get("page"))
+    else:
+        paginator = Paginator(filtered_galleries, 12)
+        page_obj = paginator.get_page(request.GET.get("page"))
+
+    years = list(
         Gallery.objects
         .order_by("-year")
         .values_list("year", flat=True)
         .distinct()
     )
 
+    total_all_galleries = Gallery.objects.count()
+    unlinked_count = Gallery.objects.filter(activity__isnull=True).count()
+    total_program_albums = (
+        Program.objects
+        .filter(activities__gallery_items__isnull=False)
+        .distinct()
+        .count()
+    )
+    total_albums = total_program_albums + (1 if unlinked_count > 0 else 0)
+
     context = {
-        "galleries": galleries,
+        "galleries": page_obj,
+        "page_obj": page_obj,
+        "filtered_count": paginator.count,
+        "total_all_galleries": total_all_galleries,
+        "total_albums": total_albums,
+        "unlinked_count": unlinked_count,
         "years": years,
-        "selected_year": selected_year,
+        "total_years": len(years),
+        "selected_view": selected_view,
+        "albums": albums,
         "is_admin": is_admin(request.user),
+        **filter_ctx,
     }
 
     return render(
@@ -129,22 +336,22 @@ def gallery_public(request):
 def gallery_list(request):
     """
     Menampilkan seluruh dokumentasi untuk dikelola Admin.
+    Mendukung pencarian, filter program/aktivitas/tahun,
+    pengurutan, serta pagination sambil menjaga konteks lama.
     """
 
-    galleries = (
-        Gallery.objects
-        .select_related("activity", "uploaded_by")
-        .order_by("-year", "-created_at")
+    base_qs = Gallery.objects.select_related(
+        "activity",
+        "activity__program",
+        "uploaded_by",
     )
 
-    selected_year = request.GET.get("year", "").strip()
+    filtered_galleries, filter_ctx = _filter_galleries(request, base_qs)
 
-    if selected_year.isdigit():
-        galleries = galleries.filter(
-            year=int(selected_year)
-        )
+    paginator = Paginator(filtered_galleries, 12)
+    page_obj = paginator.get_page(request.GET.get("page"))
 
-    years = (
+    years = list(
         Gallery.objects
         .order_by("-year")
         .values_list("year", flat=True)
@@ -152,10 +359,12 @@ def gallery_list(request):
     )
 
     context = {
-        "galleries": galleries,
+        "galleries": page_obj,
+        "page_obj": page_obj,
         "years": years,
-        "selected_year": selected_year,
-        "total_galleries": galleries.count(),
+        "total_galleries": paginator.count,
+        "total_all_galleries": Gallery.objects.count(),
+        **filter_ctx,
     }
 
     return render(

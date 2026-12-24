@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="id">
@@ -8,21 +7,29 @@
 
     <title>Kelola Program | BHAKTI AKSARA</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --navy: #102542;
-            --navy-light: #1c385c;
-            --gold: #c5a45b;
-            --cream: #f7f6f1;
-            --white: #ffffff;
-            --text: #26364a;
-            --muted: #8993a1;
-            --border: #e8e8e4;
-            --green: #23865b;
-            --red: #c44b4b;
-            --shadow: 0 8px 30px rgba(16, 37, 66, 0.06);
+            --navy: #0D1B2A;
+            --navy-soft: #172B42;
+            --gold: #B89342;
+            --gold-dark: #9B7A31;
+            --gold-soft: #F4EEE0;
+            --cream: #FAF8F2;
+            --surface: #FFFFFF;
+            --text: #1E293B;
+            --muted: #64748B;
+            --border: #E7E1D5;
+            --green: #1A6B44;
+            --green-soft: #E8F5EE;
+            --blue: #163A63;
+            --blue-soft: #EAF0F7;
+            --red: #B93838;
+            --red-soft: #FDF0F0;
+            --shadow: 0 8px 28px rgba(13, 27, 42, 0.05);
         }
 
         * {
@@ -32,10 +39,12 @@
         }
 
         body {
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             background: var(--cream);
             color: var(--text);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         a {
@@ -49,49 +58,74 @@
             font-family: inherit;
         }
 
+        /* NAVBAR */
         .navbar {
-            background: var(--navy);
-            color: white;
-            padding: 17px 6%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 13px 5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            gap: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
         }
 
         .brand img {
-            width: 44px;
-            height: 44px;
-            object-fit: contain;
-            background: white;
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
             border-radius: 50%;
-            padding: 4px;
+            border: 1px solid var(--border);
         }
 
         .brand h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 17px;
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
         }
 
         .brand small {
             display: block;
-            color: #d6c28e;
+            color: var(--muted);
             font-size: 9px;
-            letter-spacing: 1px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 700;
             margin-top: 3px;
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 12px;
             font-size: 12px;
+            font-weight: 600;
+        }
+
+        .nav-link-btn {
+            color: var(--navy);
+            padding: 8px 13px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: transparent;
+            transition: .2s ease;
+        }
+
+        .nav-link-btn:hover {
+            background: var(--gold-soft);
+            border-color: #D7C59B;
         }
 
         .nav-actions form {
@@ -99,190 +133,360 @@
         }
 
         .logout-btn {
-            background: transparent;
-            border: 1px solid rgba(255,255,255,.4);
+            background: var(--navy);
+            border: 1px solid var(--navy);
             color: white;
             border-radius: 7px;
-            padding: 9px 15px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
-            transition: .2s;
+            transition: .2s ease;
         }
 
         .logout-btn:hover {
-            background: white;
-            color: var(--navy);
+            background: var(--navy-soft);
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 42px auto;
-            padding: 0 22px;
+        /* HERO */
+        .hero {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(184, 147, 66, 0.22), transparent 42%),
+                linear-gradient(135deg, #0A1523 0%, #102238 60%, #152D48 100%);
+            color: white;
+            border-bottom: 1px solid rgba(184, 147, 66, 0.35);
+            padding: 42px 5% 36px;
         }
 
-        .breadcrumb {
-            color: var(--muted);
-            font-size: 11px;
-            margin-bottom: 25px;
+        .hero-inner {
+            max-width: 1240px;
+            margin: 0 auto;
         }
 
-        .breadcrumb a:hover {
-            color: var(--gold);
-        }
-
-        .heading {
+        .hero-top {
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: space-between;
-            gap: 18px;
-            margin-bottom: 28px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #DEC17E;
+            margin-bottom: 10px;
+        }
+
+        .kicker::before {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: #DEC17E;
         }
 
         h1 {
-            font-family: 'Playfair Display', serif;
-            color: var(--navy);
-            font-size: 29px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        h1 em {
+            color: #E6CFA0;
+            font-style: italic;
+            font-weight: 500;
         }
 
         .subtitle {
-            color: var(--muted);
-            font-size: 12px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 13px;
             margin-top: 8px;
-            line-height: 1.7;
+            line-height: 1.65;
+            max-width: 580px;
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: none;
-            border-radius: 7px;
-            padding: 10px 15px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-            text-align: center;
-            transition: .2s;
-        }
-
-        .btn-primary {
-            background: var(--navy);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--navy-light);
-            transform: translateY(-2px);
-        }
-
-        .btn-edit {
-            background: #f5edda;
-            color: #80652e;
-        }
-
-        .btn-edit:hover {
-            background: #eadcb9;
-        }
-
-        .btn-delete {
-            background: #fff0f0;
-            color: var(--red);
-        }
-
-        .btn-delete:hover {
-            background: #ffe0e0;
-        }
-
-        .btn-filter {
-            background: var(--gold);
-            color: var(--navy);
-        }
-
-        .btn-reset {
-            background: #edf0f3;
-            color: var(--text);
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            margin-top: 28px;
+            padding-top: 20px;
         }
 
-        .stat-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 19px;
-            box-shadow: var(--shadow);
-        }
-
-        .stat-card small {
-            display: block;
-            color: var(--muted);
+        .stat-label {
             font-size: 10px;
-            margin-bottom: 9px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 4px;
         }
 
-        .stat-card strong {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            font-size: 27px;
-            color: var(--navy);
+        .stat-value {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: white;
         }
 
-        .filter-panel {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
+        .stat-value.accent {
+            color: #E6CFA0;
+        }
+
+        /* MAIN */
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 30px auto 54px;
+            padding: 0 22px;
+            flex: 1;
+        }
+
+        /* MODULE TABS */
+        .module-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
             margin-bottom: 22px;
         }
 
-        .filter-title {
-            color: var(--navy);
-            font-weight: 700;
+        .tab-link {
             font-size: 12px;
-            margin-bottom: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            transition: .2s ease;
+        }
+
+        .tab-link:hover {
+            color: var(--navy);
+            border-color: #D7C59B;
+            background: var(--gold-soft);
+        }
+
+        .tab-link.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            padding: 9px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: white;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-dark);
+            border-color: var(--gold-dark);
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        .btn-navy:hover {
+            background: var(--navy-soft);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--navy);
+        }
+
+        .btn-outline:hover {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        .btn-hero-outline {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.35);
+            color: white;
+        }
+
+        .btn-hero-outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.65);
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 11px;
+            border-radius: 6px;
+        }
+
+        .btn-edit {
+            background: var(--gold-soft);
+            border-color: #E3D3AE;
+            color: #7D6020;
+        }
+
+        .btn-edit:hover {
+            background: #EADBBA;
+        }
+
+        .btn-delete {
+            background: var(--red-soft);
+            border-color: #F2CECE;
+            color: var(--red);
+        }
+
+        .btn-delete:hover {
+            background: #FADCDC;
+        }
+
+        /* MESSAGES */
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            line-height: 1.5;
+            border: 1px solid transparent;
+        }
+
+        .message.success {
+            background: var(--green-soft);
+            color: var(--green);
+            border-color: #C7E8D6;
+        }
+
+        .message.warning {
+            background: var(--gold-soft);
+            color: #8A6920;
+            border-color: #E3D3AE;
+        }
+
+        .message.error {
+            background: var(--red-soft);
+            color: var(--red);
+            border-color: #F2CECE;
+        }
+
+        .message.info {
+            background: var(--blue-soft);
+            color: var(--blue);
+            border-color: #C8D9EA;
+        }
+
+        /* FILTER PANEL */
+        .filter-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
         }
 
         .filter-form {
-            display: flex;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.1fr 1fr auto;
             align-items: end;
             gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .filter-group {
-            flex: 1;
-            min-width: 170px;
         }
 
         .filter-group label {
             display: block;
             font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
             color: var(--muted);
-            margin-bottom: 7px;
+            margin-bottom: 6px;
         }
 
+        .filter-group input,
         .filter-group select {
             width: 100%;
-            padding: 11px 12px;
+            height: 40px;
+            padding: 8px 12px;
             border: 1px solid var(--border);
             border-radius: 7px;
-            background: white;
+            background: #FCFBF8;
             color: var(--text);
             outline: none;
-            font-size: 12px;
+            font-size: 13px;
+            transition: .15s ease;
         }
 
+        .filter-group input:focus,
         .filter-group select:focus {
             border-color: var(--gold);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(184, 147, 66, 0.18);
         }
 
+        .filter-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-actions .btn {
+            height: 40px;
+        }
+
+        /* SUMMARY */
+        .list-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .list-summary strong {
+            color: var(--navy);
+        }
+
+        /* TABLE PANEL */
         .panel {
-            background: white;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
@@ -293,19 +497,23 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 19px 20px;
+            padding: 17px 20px;
             border-bottom: 1px solid var(--border);
+            background: #FCFBF8;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .panel-header h3 {
+            font-family: 'Playfair Display', Georgia, serif;
             color: var(--navy);
-            font-size: 13px;
+            font-size: 17px;
+            font-weight: 700;
         }
 
         .panel-header span {
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
         }
 
         .table-wrap {
@@ -314,92 +522,123 @@
 
         table {
             width: 100%;
-            min-width: 850px;
+            min-width: 900px;
             border-collapse: collapse;
         }
 
         th {
             text-align: left;
-            padding: 15px;
-            background: #fafaf8;
-            color: var(--muted);
-            font-size: 9px;
-            letter-spacing: .6px;
+            padding: 13px 16px;
+            background: #F6F2E9;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
             white-space: nowrap;
+            border-bottom: 1px solid var(--border);
         }
 
         td {
-            padding: 15px;
-            border-top: 1px solid var(--border);
-            font-size: 11px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #EFEAE0;
+            font-size: 13px;
             vertical-align: middle;
         }
 
-        tbody tr {
-            transition: .2s;
+        tbody tr:last-child td {
+            border-bottom: none;
         }
 
         tbody tr:hover {
-            background: #fcfbf7;
+            background: #FCFBF8;
+        }
+
+        .program-image {
+            width: 68px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            display: block;
+            background: #EAE5D9;
+        }
+
+        .image-placeholder {
+            width: 68px;
+            height: 50px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #0D1B2A 0%, #1C3552 100%);
+            color: #E6CFA0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-align: center;
         }
 
         .program-name {
             font-weight: 700;
             color: var(--navy);
-            max-width: 230px;
-            line-height: 1.5;
+            max-width: 240px;
+            line-height: 1.4;
+            transition: color .15s ease;
         }
 
-        .program-image {
-            width: 65px;
-            height: 50px;
-            object-fit: cover;
-            border-radius: 7px;
-            background: var(--cream);
-            border: 1px solid var(--border);
-            display: block;
+        .program-name:hover {
+            color: var(--gold-dark);
         }
 
-        .image-placeholder {
-            width: 65px;
-            height: 50px;
-            border-radius: 7px;
-            background: #f0eee7;
-            color: var(--muted);
-            display: flex;
+        .activity-badge {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            font-size: 9px;
-            text-align: center;
+            gap: 4px;
+            padding: 5px 10px;
+            border-radius: 99px;
+            background: var(--gold-soft);
+            color: #7D6020;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: .15s ease;
+        }
+
+        .activity-badge:hover {
+            background: #EADBBA;
+            color: var(--navy);
         }
 
         .status {
             display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 9px;
+            padding: 5px 11px;
+            border-radius: 99px;
+            font-size: 10px;
             font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
             white-space: nowrap;
         }
 
         .planned {
-            color: #99732d;
-            background: #fbf3df;
+            color: #8A6920;
+            background: var(--gold-soft);
         }
 
         .ongoing {
             color: var(--green);
-            background: #e9f6ef;
+            background: var(--green-soft);
         }
 
         .completed {
-            color: #536477;
-            background: #edf0f3;
+            color: var(--blue);
+            background: var(--blue-soft);
         }
 
         .actions {
             display: flex;
-            gap: 7px;
+            gap: 6px;
             align-items: center;
         }
 
@@ -407,131 +646,145 @@
             margin: 0;
         }
 
+        /* EMPTY */
         .empty {
-            padding: 55px 20px;
+            padding: 56px 20px;
             text-align: center;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
         }
 
         .empty h3 {
+            font-family: 'Playfair Display', Georgia, serif;
             color: var(--navy);
-            font-size: 17px;
-            margin-bottom: 9px;
+            font-size: 22px;
+            margin-bottom: 8px;
         }
 
         .empty p {
+            max-width: 420px;
+            margin: 0 auto 18px;
             line-height: 1.7;
         }
 
-        .messages {
-            margin-bottom: 20px;
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 26px;
+            list-style: none;
         }
 
-        .message {
-            padding: 13px 16px;
-            border-radius: 7px;
-            font-size: 11px;
-            margin-bottom: 8px;
-            line-height: 1.6;
+        .pagination a,
+        .pagination span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 600;
+            transition: .15s ease;
         }
 
-        .message.success {
-            background: #e9f6ef;
-            color: var(--green);
+        .pagination a:hover {
+            background: var(--gold-soft);
+            border-color: #D7C59B;
         }
 
-        .message.warning {
-            background: #fbf3df;
-            color: #99732d;
+        .pagination .active span {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
         }
 
-        .message.error {
-            background: #fff0f0;
-            color: var(--red);
+        .pagination .disabled span {
+            color: #A0AAB8;
+            background: #F4F1EA;
         }
 
-        .message.info {
-            background: #edf4fb;
-            color: #315d89;
-        }
-
+        /* FOOTER */
         .footer {
-            text-align: center;
-            padding: 35px 10px;
-            font-size: 10px;
-            color: var(--muted);
-            line-height: 1.8;
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.72);
+            border-top: 2px solid var(--gold);
+            padding: 20px 5%;
+            margin-top: auto;
+            font-size: 12px;
         }
 
-        @media(max-width: 700px) {
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 960px) {
+            .filter-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filter-actions {
+                grid-column: 1 / -1;
+            }
+
+            .filter-actions .btn {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 700px) {
             .navbar {
-                padding: 13px 16px;
+                padding: 12px 16px;
             }
 
             .brand h2 {
-                font-size: 13px;
+                font-size: 14px;
             }
 
             .brand img {
-                width: 38px;
-                height: 38px;
+                width: 36px;
+                height: 36px;
             }
 
-            .nav-actions {
-                gap: 10px;
-                font-size: 10px;
-            }
-
-            .container {
-                margin-top: 28px;
-                padding: 0 15px;
-            }
-
-            .heading {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            h1 {
-                font-size: 24px;
+            .hero {
+                padding: 32px 16px 28px;
             }
 
             .stats {
-                grid-template-columns: 1fr;
-                gap: 10px;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
             }
 
-            .stat-card {
-                padding: 15px;
+            .container {
+                margin-top: 22px;
+                padding: 0 15px;
             }
 
             .filter-form {
-                flex-direction: column;
-                align-items: stretch;
+                grid-template-columns: 1fr;
             }
 
-            .filter-group {
-                width: 100%;
-            }
-
-            .panel-header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
-
-        @media(max-width: 420px) {
-            .brand small {
-                font-size: 8px;
-            }
-
-            .nav-actions {
-                gap: 7px;
-            }
-
-            .logout-btn {
-                padding: 8px 10px;
+            .nav-link-btn {
+                display: none;
             }
         }
     </style>
@@ -540,125 +793,98 @@
 <body>
 
 <header class="navbar">
-
     <a href="{% url 'core:home' %}" class="brand">
-        <img
-            src="{% static 'images/LOGO_KARTAR.png' %}"
-            alt="Logo BHAKTI AKSARA"
-        >
-
+        <img src="{% static 'images/LOGO_KARTAR.png' %}" alt="Logo BHAKTI AKSARA">
         <div>
             <h2>BHAKTI AKSARA</h2>
-            <small>PROGRAM MANAGEMENT</small>
+            <small>Karang Taruna</small>
         </div>
     </a>
 
     <div class="nav-actions">
-
-        <a href="{% url 'accounts:dashboard' %}">
-            Dashboard
-        </a>
-
+        <a href="{% url 'accounts:dashboard' %}" class="nav-link-btn">Dashboard</a>
         <form method="POST" action="{% url 'accounts:logout' %}">
             {% csrf_token %}
-            <button class="logout-btn" type="submit">
-                Keluar
-            </button>
+            <button class="logout-btn" type="submit">Keluar</button>
         </form>
-
     </div>
-
 </header>
 
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-top">
+            <div>
+                <div class="kicker">Panel Admin &nbsp; Manajemen Program</div>
+                <h1>Kelola <em>Program Kegiatan.</em></h1>
+                <p class="subtitle">
+                    Atur data program, pantau status pelaksanaan, serta akses cepat seluruh aktivitas dan katalog publik BHAKTI AKSARA.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a href="{% url 'programs:activity_create' %}" class="btn btn-hero-outline">+ Tambah Aktivitas</a>
+                <a href="{% url 'programs:create' %}" class="btn btn-gold">+ Tambah Program</a>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div>
+                <div class="stat-label">Total Program</div>
+                <div class="stat-value">{{ total_programs|default:0 }}</div>
+            </div>
+            <div>
+                <div class="stat-label">Berlangsung</div>
+                <div class="stat-value accent">{{ status_summary.ongoing|default:0 }}</div>
+            </div>
+            <div>
+                <div class="stat-label">Selesai</div>
+                <div class="stat-value">{{ status_summary.completed|default:0 }}</div>
+            </div>
+            <div>
+                <div class="stat-label">Direncanakan</div>
+                <div class="stat-value">{{ status_summary.planned|default:0 }}</div>
+            </div>
+        </div>
+    </div>
+</section>
 
 <main class="container">
 
-    <div class="breadcrumb">
-        <a href="{% url 'accounts:dashboard' %}">
-            Dashboard
-        </a>
-        / Kelola Program
-    </div>
-
+    <!-- Navigasi cepat antar modul admin -->
+    <nav class="module-tabs" aria-label="Navigasi modul admin">
+        <a href="{% url 'programs:list' %}" class="tab-link active">Kelola Program</a>
+        <a href="{% url 'programs:activity_list' %}" class="tab-link">Kelola Aktivitas</a>
+        <a href="{% url 'gallery:list' %}" class="tab-link">Kelola Galeri</a>
+        <a href="{% url 'programs:public' %}" class="tab-link">Katalog Publik &#8599;</a>
+    </nav>
 
     {% if messages %}
         <div class="messages">
-
             {% for message in messages %}
-                <div class="message {{ message.tags }}">
-                    {{ message }}
-                </div>
+                <div class="message {{ message.tags }}">{{ message }}</div>
             {% endfor %}
-
         </div>
     {% endif %}
 
-
-    <section class="heading">
-
-        <div>
-            <h1>Kelola Program</h1>
-
-            <p class="subtitle">
-                Pengelolaan program dan kegiatan
-                Karang Taruna BHAKTI AKSARA.
-            </p>
-        </div>
-
-        <a href="{% url 'programs:create' %}" class="btn btn-primary">
-            + Tambah Program
-        </a>
-
-    </section>
-
-
-    <section class="stats">
-
-        <div class="stat-card">
-            <small>Total Program</small>
-            <strong>{{ total_programs|default:0 }}</strong>
-        </div>
-
-        <div class="stat-card">
-            <small>Program Ditampilkan</small>
-            <strong>{{ programs|length }}</strong>
-        </div>
-
-        <div class="stat-card">
-            <small>Tahun Terbaru</small>
-            <strong>
-                {% if programs %}
-                    {{ programs.0.year }}
-                {% else %}
-                    -
-                {% endif %}
-            </strong>
-        </div>
-
-    </section>
-
-
-    <section class="filter-panel">
-
-        <div class="filter-title">
-            Filter Program
-        </div>
-
-        <form method="GET" class="filter-form">
+    <!-- Pencarian, Filter & Urutkan -->
+    <section class="filter-panel" aria-label="Pencarian dan filter program">
+        <form method="GET" action="{% url 'programs:list' %}" class="filter-form">
+            <div class="filter-group">
+                <label for="search-q">Cari Program</label>
+                <input
+                    id="search-q"
+                    type="search"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Nama, deskripsi, atau target..."
+                >
+            </div>
 
             <div class="filter-group">
-                <label for="year">Tahun Pelaksanaan</label>
-
+                <label for="year">Tahun</label>
                 <select name="year" id="year">
                     <option value="">Semua Tahun</option>
-
                     {% for year in years %}
-                        <option
-                            value="{{ year }}"
-                            {% if selected_year == year|stringformat:"s" %}
-                                selected
-                            {% endif %}
-                        >
+                        <option value="{{ year }}" {% if selected_year == year|stringformat:"s" %}selected{% endif %}>
                             {{ year }}
                         </option>
                     {% endfor %}
@@ -666,212 +892,198 @@
             </div>
 
             <div class="filter-group">
-                <label for="status">Status Program</label>
-
+                <label for="status">Status</label>
                 <select name="status" id="status">
                     <option value="">Semua Status</option>
-
-                    <option value="planned"
-                        {% if selected_status == "planned" %}selected{% endif %}>
-                        Direncanakan
-                    </option>
-
-                    <option value="ongoing"
-                        {% if selected_status == "ongoing" %}selected{% endif %}>
-                        Sedang Berlangsung
-                    </option>
-
-                    <option value="completed"
-                        {% if selected_status == "completed" %}selected{% endif %}>
-                        Selesai
-                    </option>
+                    <option value="planned" {% if selected_status == "planned" %}selected{% endif %}>Direncanakan</option>
+                    <option value="ongoing" {% if selected_status == "ongoing" %}selected{% endif %}>Sedang Berlangsung</option>
+                    <option value="completed" {% if selected_status == "completed" %}selected{% endif %}>Selesai</option>
                 </select>
             </div>
 
-            <button type="submit" class="btn btn-filter">
-                Terapkan Filter
-            </button>
+            <div class="filter-group">
+                <label for="sort">Urutkan</label>
+                <select name="sort" id="sort">
+                    <option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Terbaru</option>
+                    <option value="oldest" {% if selected_sort == "oldest" %}selected{% endif %}>Terlama</option>
+                    <option value="name" {% if selected_sort == "name" %}selected{% endif %}>Nama A–Z</option>
+                </select>
+            </div>
 
-            <a href="{% url 'programs:list' %}" class="btn btn-reset">
-                Reset
-            </a>
-
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-navy">Filter</button>
+                <a href="{% url 'programs:list' %}" class="btn btn-outline">Reset</a>
+            </div>
         </form>
-
     </section>
 
+    <div class="list-summary">
+        <div>
+            Menampilkan <strong>{{ programs|length }}</strong> dari <strong>{{ filtered_count|default:0 }}</strong> program
+            {% if search_query %} untuk kata kunci "<strong>{{ search_query }}</strong>"{% endif %}.
+        </div>
+        {% if page_obj.has_other_pages %}
+            <div>Halaman <strong>{{ page_obj.number }}</strong> dari <strong>{{ page_obj.paginator.num_pages }}</strong></div>
+        {% endif %}
+    </div>
 
     <section class="panel">
-
         <div class="panel-header">
             <h3>Daftar Program BHAKTI AKSARA</h3>
-
-            <span>
-                {{ programs|length }} program ditampilkan
-            </span>
+            <span>{{ filtered_count|default:0 }} program sesuai filter</span>
         </div>
 
-
         <div class="table-wrap">
-
             <table>
-
                 <thead>
                     <tr>
-                        <th>GAMBAR</th>
-                        <th>NAMA PROGRAM</th>
-                        <th>TAHUN</th>
-                        <th>TARGET</th>
-                        <th>STATUS</th>
-                        <th>AKSI</th>
+                        <th>Gambar</th>
+                        <th>Nama Program</th>
+                        <th>Tahun</th>
+                        <th>Aktivitas</th>
+                        <th>Target</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
 
-
                 <tbody>
-
                     {% for program in programs %}
-
                         <tr>
-
                             <td>
                                 {% if program.image %}
-
                                     <img
                                         class="program-image"
                                         src="{{ program.image.url }}"
                                         alt="{{ program.name }}"
                                         loading="lazy"
                                     >
-
                                 {% else %}
-
-                                    <div class="image-placeholder">
-                                        Tanpa Gambar
-                                    </div>
-
+                                    <div class="image-placeholder">{{ program.year }}</div>
                                 {% endif %}
                             </td>
 
-
                             <td>
-                                <div class="program-name">
+                                <a href="{% url 'programs:detail' program.slug %}" class="program-name">
                                     {{ program.name }}
-                                </div>
+                                </a>
                             </td>
 
+                            <td><strong>{{ program.year }}</strong></td>
 
                             <td>
-                                {{ program.year }}
+                                <a
+                                    href="{% url 'programs:activity_list' %}?program={{ program.slug }}"
+                                    class="activity-badge"
+                                    title="Lihat aktivitas program ini"
+                                >
+                                    {{ program.activity_count|default:0 }} aktivitas
+                                </a>
                             </td>
 
-
-                            <td>
-                                {{ program.target|default:"-"|truncatechars:35 }}
+                            <td style="max-width: 210px; color: var(--muted);">
+                                {{ program.target|default:"-"|truncatechars:42 }}
                             </td>
 
-
                             <td>
-
                                 {% if program.status == "planned" %}
-
-                                    <span class="status planned">
-                                        Direncanakan
-                                    </span>
-
+                                    <span class="status planned">Direncanakan</span>
                                 {% elif program.status == "ongoing" %}
-
-                                    <span class="status ongoing">
-                                        Berlangsung
-                                    </span>
-
+                                    <span class="status ongoing">Berlangsung</span>
                                 {% elif program.status == "completed" %}
-
-                                    <span class="status completed">
-                                        Selesai
-                                    </span>
-
+                                    <span class="status completed">Selesai</span>
+                                {% else %}
+                                    <span class="status">{{ program.get_status_display }}</span>
                                 {% endif %}
-
                             </td>
 
-
                             <td>
-
                                 <div class="actions">
-
-                                    <a
-                                        href="{% url 'programs:update' program.slug %}"
-                                        class="btn btn-edit"
-                                    >
+                                    <a href="{% url 'programs:detail' program.slug %}" class="btn btn-sm btn-outline" title="Lihat halaman publik">
+                                        Lihat
+                                    </a>
+                                    <a href="{% url 'programs:update' program.slug %}" class="btn btn-sm btn-edit">
                                         Edit
                                     </a>
-
                                     <form
                                         method="POST"
                                         action="{% url 'programs:delete' program.slug %}"
                                         onsubmit="return confirm('Apakah Anda yakin ingin menghapus program ini?');"
                                     >
                                         {% csrf_token %}
-
-                                        <button
-                                            type="submit"
-                                            class="btn btn-delete"
-                                        >
+                                        <button type="submit" class="btn btn-sm btn-delete">
                                             Hapus
                                         </button>
                                     </form>
-
                                 </div>
-
                             </td>
-
                         </tr>
-
-
                     {% empty %}
-
                         <tr>
-                            <td colspan="6">
-
+                            <td colspan="7">
                                 <div class="empty">
-
                                     <h3>Belum Ada Program</h3>
-
                                     <p>
-                                        Belum terdapat program yang sesuai
-                                        dengan filter yang dipilih.
-                                        Tambahkan program melalui tombol
-                                        Tambah Program.
+                                        {% if search_query or selected_year or selected_status %}
+                                            Tidak ditemukan program yang sesuai dengan filter saat ini. Coba reset pencarian atau pilih tahun lainnya.
+                                        {% else %}
+                                            Belum ada program yang ditambahkan. Mulai dengan menambahkan program pertama.
+                                        {% endif %}
                                     </p>
-
+                                    {% if search_query or selected_year or selected_status %}
+                                        <a href="{% url 'programs:list' %}" class="btn btn-outline">Reset Filter</a>
+                                    {% else %}
+                                        <a href="{% url 'programs:create' %}" class="btn btn-gold">+ Tambah Program Pertama</a>
+                                    {% endif %}
                                 </div>
-
                             </td>
                         </tr>
-
                     {% endfor %}
-
                 </tbody>
-
             </table>
-
         </div>
-
     </section>
 
+    {% if page_obj.has_other_pages %}
+        <nav aria-label="Navigasi halaman daftar program">
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                    <li>
+                        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">&laquo; Sebelumnya</a>
+                    </li>
+                {% else %}
+                    <li class="disabled"><span>&laquo; Sebelumnya</span></li>
+                {% endif %}
 
-    <footer class="footer">
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="active" aria-current="page"><span>{{ num }}</span></li>
+                    {% elif num >= page_obj.number|add:'-2' and num <= page_obj.number|add:'2' %}
+                        <li>
+                            <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
 
-        © {% now "Y" %} Karang Taruna BHAKTI AKSARA.
-
-        <br>
-
-        Bersama Mengabdi, Berkarya, dan Peduli untuk Masyarakat.
-
-    </footer>
+                {% if page_obj.has_next %}
+                    <li>
+                        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Berikutnya &raquo;</a>
+                    </li>
+                {% else %}
+                    <li class="disabled"><span>Berikutnya &raquo;</span></li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
 
 </main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span class="footer-brand">BHAKTI AKSARA</span>
+        <span>&copy; {% now "Y" %} Karang Taruna BHAKTI AKSARA.</span>
+    </div>
+</footer>
 
 </body>
 </html>
