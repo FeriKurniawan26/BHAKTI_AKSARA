@@ -1,14 +1,14 @@
-
 from django import forms
+
 from .models import Article
 
 
 class ArticleForm(forms.ModelForm):
     class Meta:
         model = Article
-
         fields = [
             "title",
+            "summary",
             "category",
             "content",
             "image",
@@ -17,6 +17,7 @@ class ArticleForm(forms.ModelForm):
 
         labels = {
             "title": "Judul Artikel",
+            "summary": "Ringkasan Artikel",
             "category": "Kategori Artikel",
             "content": "Isi Artikel",
             "image": "Gambar Sampul",
@@ -24,50 +25,53 @@ class ArticleForm(forms.ModelForm):
         }
 
         widgets = {
-            "title": forms.TextInput(attrs={
-                "class": "form-control",
-                "placeholder": "Masukkan judul artikel",
-            }),
-
-            "category": forms.Select(attrs={
-                "class": "form-select",
-            }),
-
-            "content": forms.Textarea(attrs={
-                "class": "form-control",
-                "placeholder": "Tuliskan isi artikel di sini...",
-                "rows": 10,
-            }),
-
-            "image": forms.ClearableFileInput(attrs={
-                "class": "form-control",
-                "accept": "image/*",
-            }),
-
-            "status": forms.Select(attrs={
-                "class": "form-select",
-            }),
+            "title": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Masukkan judul artikel",
+                }
+            ),
+            "summary": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "rows": 3,
+                    "placeholder": "Ringkasan singkat (opsional)",
+                }
+            ),
+            "category": forms.Select(
+                attrs={"class": "form-select"}
+            ),
+            "content": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Tuliskan isi artikel di sini...",
+                    "rows": 10,
+                }
+            ),
+            "image": forms.ClearableFileInput(
+                attrs={
+                    "class": "form-control",
+                    "accept": "image/*",
+                }
+            ),
+            "status": forms.Select(
+                attrs={"class": "form-select"}
+            ),
         }
 
     def __init__(self, *args, **kwargs):
-        self.is_admin_user = kwargs.pop(
-            "is_admin_user",
-            False
-        )
-
+        self.is_admin_user = kwargs.pop("is_admin_user", False)
         super().__init__(*args, **kwargs)
 
-        # Pengguna biasa tidak diberi pilihan status.
         if not self.is_admin_user:
             self.fields.pop("status")
 
-        # Mengatur urutan kategori berdasarkan nama.
         self.fields["category"].queryset = (
             self.fields["category"].queryset.order_by("name")
         )
 
-        # Semua field wajib kecuali gambar.
         self.fields["title"].required = True
+        self.fields["summary"].required = False
         self.fields["category"].required = True
         self.fields["content"].required = True
         self.fields["image"].required = False
@@ -93,9 +97,9 @@ class ArticleForm(forms.ModelForm):
         return content
 
     def clean_status(self):
-        status = self.cleaned_data.get("status", "draft")
+        status = self.cleaned_data.get("status", Article.Status.DRAFT)
 
         if not self.is_admin_user:
-            return "draft"
+            return Article.Status.DRAFT
 
         return status
