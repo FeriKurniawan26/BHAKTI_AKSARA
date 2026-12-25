@@ -5,11 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d35">
+
     <title>Data Donasi | BHAKTI AKSARA</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -17,7 +20,7 @@
             --navy-light: #1c2e4e;
             --gold: #c9a45c;
             --cream: #f7f5ef;
-            --white: #fff;
+            --white: #ffffff;
             --text: #29354a;
             --muted: #8490a1;
             --border: #e9e7e1;
@@ -32,10 +35,13 @@
         }
 
         body {
+            min-height: 100vh;
             background: var(--cream);
             color: var(--text);
             font-family: 'DM Sans', sans-serif;
         }
+
+        /* NAVIGATION */
 
         .navbar {
             min-height: 75px;
@@ -53,7 +59,7 @@
             gap: 12px;
             color: white;
             text-decoration: none;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 1px;
         }
 
@@ -77,6 +83,12 @@
             font-weight: 600;
         }
 
+        .nav-link:hover {
+            color: white;
+        }
+
+        /* MAIN LAYOUT */
+
         .container {
             width: min(1200px, 92%);
             margin: 38px auto 65px;
@@ -96,7 +108,7 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 8px;
         }
 
@@ -110,7 +122,10 @@
             color: var(--muted);
             font-size: 13px;
             margin-top: 7px;
+            line-height: 1.7;
         }
+
+        /* BUTTONS */
 
         .btn {
             display: inline-flex;
@@ -125,7 +140,7 @@
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            transition: .2s;
+            transition: .2s ease;
         }
 
         .btn-primary {
@@ -150,19 +165,59 @@
             padding: 8px 11px;
         }
 
+        .btn-search {
+            background: var(--gold);
+            color: white;
+        }
+
+        .btn-reset {
+            background: #f0efe9;
+            color: var(--navy);
+        }
+
+        .btn:hover {
+            filter: brightness(.96);
+        }
+
+        /* SUMMARY CARDS */
+
         .summary-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
             margin-bottom: 25px;
         }
 
         .summary-card {
+            position: relative;
             background: var(--white);
             border: 1px solid var(--border);
             border-radius: 13px;
-            padding: 22px;
+            padding: 21px;
             box-shadow: 0 5px 20px rgba(16, 29, 53, .03);
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gold);
+        }
+
+        .summary-card.verified::before {
+            background: var(--green);
+        }
+
+        .summary-card.pending::before {
+            background: #d8a33c;
+        }
+
+        .summary-card.total::before {
+            background: var(--navy);
         }
 
         .summary-label {
@@ -173,19 +228,133 @@
 
         .summary-value {
             color: var(--navy);
-            font-size: 25px;
-            font-weight: 700;
+            font-size: 24px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
         }
 
         .summary-value.gold {
             color: #ad853d;
         }
 
+        .summary-caption {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: #e8f5ec;
+            color: #236b45;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .message.warning {
+            background: #fff5dc;
+            color: #936816;
+        }
+
+        /* FILTER CARD */
+
+        .filter-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(16, 29, 53, .03);
+        }
+
+        .filter-heading {
+            margin-bottom: 18px;
+        }
+
+        .filter-heading h2 {
+            color: var(--navy);
+            font-size: 16px;
+        }
+
+        .filter-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .filter-group label {
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .filter-control {
+            width: 100%;
+            min-height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 10px 11px;
+            background: white;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .filter-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 164, 92, .12);
+        }
+
+        .filter-errors {
+            color: var(--red);
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .filter-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+            padding-top: 17px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* TABLE */
+
         .table-card {
             background: var(--white);
             border: 1px solid var(--border);
             border-radius: 13px;
             overflow: hidden;
+            box-shadow: 0 5px 20px rgba(16, 29, 53, .03);
         }
 
         .table-header {
@@ -193,7 +362,7 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 12px;
             padding: 20px 22px;
             border-bottom: 1px solid var(--border);
         }
@@ -203,30 +372,9 @@
             font-size: 16px;
         }
 
-        .search-form {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .search-input {
-            width: 230px;
-            min-height: 39px;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            padding: 9px 12px;
-            outline: none;
-            font-family: inherit;
-            font-size: 12px;
-        }
-
-        .search-input:focus {
-            border-color: var(--gold);
-        }
-
-        .btn-search {
-            background: var(--gold);
-            color: white;
+        .table-count {
+            font-size: 11px;
+            color: var(--muted);
         }
 
         .table-wrapper {
@@ -260,6 +408,10 @@
             background: #fcfbf8;
         }
 
+        .row-number {
+            color: var(--muted);
+        }
+
         .donor-name {
             color: var(--navy);
             font-weight: 700;
@@ -271,7 +423,7 @@
 
         .amount {
             color: var(--navy);
-            font-weight: 700;
+            font-weight: 800;
             white-space: nowrap;
         }
 
@@ -312,29 +464,81 @@
             margin-bottom: 8px;
         }
 
-        .messages {
-            margin-bottom: 20px;
+        /* PAGINATION */
+
+        .pagination-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 19px 22px;
+            border-top: 1px solid var(--border);
         }
 
-        .message {
-            padding: 12px 15px;
-            border-radius: 8px;
-            background: #e8f5ec;
-            color: #236b45;
-            font-size: 13px;
-            margin-bottom: 8px;
+        .pagination-info {
+            color: var(--muted);
+            font-size: 11px;
         }
 
-        .message.error {
-            background: #fff0f0;
-            color: var(--red);
+        .pagination {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
         }
+
+        .page-link {
+            min-width: 34px;
+            min-height: 34px;
+            padding: 8px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            background: white;
+        }
+
+        .page-link:hover {
+            border-color: var(--gold);
+            color: #ad853d;
+        }
+
+        .page-link.active {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+
+        .page-link.disabled {
+            opacity: .4;
+            pointer-events: none;
+        }
+
+        /* FOOTER */
 
         footer {
             text-align: center;
             padding: 25px;
             color: var(--muted);
             font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media(max-width: 650px) {
@@ -351,20 +555,64 @@
             }
 
             .summary-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 16px 13px;
+            }
+
+            .summary-value {
+                font-size: 19px;
+            }
+
+            .filter-grid {
                 grid-template-columns: 1fr;
             }
 
-            .search-form {
+            .filter-actions {
+                flex-direction: column;
+            }
+
+            .filter-actions .btn {
                 width: 100%;
             }
 
-            .search-input {
-                flex: 1;
-                min-width: 0;
+            .pagination-area {
+                align-items: flex-start;
+                flex-direction: column;
             }
 
             .table-header {
                 align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .brand {
+                font-size: 12px;
+            }
+
+            .brand img {
+                width: 35px;
+                height: 35px;
+            }
+
+            .nav-link {
+                font-size: 10px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -372,9 +620,16 @@
 
 <body>
 
+<!-- NAVBAR -->
+
 <nav class="navbar">
+
     <a href="{% url 'core:home' %}" class="brand">
-        <img src="{% static 'images/LOGO_KARTAR.png' %}" alt="Logo BHAKTI AKSARA">
+        <img
+            src="{% static 'images/LOGO_KARTAR.png' %}"
+            alt="Logo BHAKTI AKSARA"
+        >
+
         <span>
             BHAKTI AKSARA
             <small>KARANG TARUNA</small>
@@ -384,14 +639,21 @@
     <a href="{% url 'accounts:dashboard' %}" class="nav-link">
         Kembali ke Dashboard
     </a>
+
 </nav>
+
 
 <main class="container">
 
+    <!-- PAGE HEADING -->
+
     <section class="page-heading">
+
         <div>
             <p class="eyebrow">Administrasi Keuangan</p>
+
             <h1>Data Donasi</h1>
+
             <p class="subtitle">
                 Pengelolaan dan pencatatan donasi kegiatan BHAKTI AKSARA.
             </p>
@@ -402,65 +664,260 @@
                 + Tambah Donasi
             </a>
         {% endif %}
+
     </section>
+
+
+    <!-- NOTIFICATIONS -->
 
     {% if messages %}
         <div class="messages">
+
             {% for message in messages %}
-                <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                <div class="message {{ message.tags }}">
                     {{ message }}
                 </div>
             {% endfor %}
+
         </div>
     {% endif %}
 
+
+    <!-- SUMMARY CARDS -->
+
     <section class="summary-grid">
-        <div class="summary-card">
+
+        <div class="summary-card total">
+
             <p class="summary-label">Total Transaksi</p>
+
             <p class="summary-value">
                 {{ total_donations }}
             </p>
+
+            <p class="summary-caption">
+                Jumlah seluruh transaksi sesuai filter
+            </p>
+
         </div>
 
+
         <div class="summary-card">
+
             <p class="summary-label">Total Nominal Donasi</p>
+
             <p class="summary-value gold">
                 Rp {{ total_amount|floatformat:0 }}
             </p>
+
+            <p class="summary-caption">
+                Akumulasi nominal donasi
+            </p>
+
         </div>
+
+
+        <div class="summary-card verified">
+
+            <p class="summary-label">Donasi Terverifikasi</p>
+
+            <p class="summary-value">
+                {{ verified_donations }}
+            </p>
+
+            <p class="summary-caption">
+                Transaksi yang sudah diperiksa
+            </p>
+
+        </div>
+
+
+        <div class="summary-card pending">
+
+            <p class="summary-label">Menunggu Verifikasi</p>
+
+            <p class="summary-value">
+                {{ received_donations }}
+            </p>
+
+            <p class="summary-caption">
+                Transaksi yang sudah diterima
+            </p>
+
+        </div>
+
     </section>
+
+
+    <!-- FILTER DONATIONS -->
+
+    <section class="filter-card">
+
+        <div class="filter-heading">
+
+            <h2>Filter Data Donasi</h2>
+
+            <p>
+                Cari dan saring transaksi berdasarkan informasi donasi.
+            </p>
+
+        </div>
+
+
+        <form method="GET">
+
+            <div class="filter-grid">
+
+                <div class="filter-group">
+
+                    <label for="{{ filter_form.search.id_for_label }}">
+                        Pencarian Donatur / Program
+                    </label>
+
+                    {{ filter_form.search }}
+
+                    {% if filter_form.search.errors %}
+                        <div class="filter-errors">
+                            {{ filter_form.search.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="{{ filter_form.method.id_for_label }}">
+                        Metode Donasi
+                    </label>
+
+                    {{ filter_form.method }}
+
+                    {% if filter_form.method.errors %}
+                        <div class="filter-errors">
+                            {{ filter_form.method.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="{{ filter_form.status.id_for_label }}">
+                        Status Donasi
+                    </label>
+
+                    {{ filter_form.status }}
+
+                    {% if filter_form.status.errors %}
+                        <div class="filter-errors">
+                            {{ filter_form.status.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="{{ filter_form.program.id_for_label }}">
+                        Program Tujuan
+                    </label>
+
+                    {{ filter_form.program }}
+
+                    {% if filter_form.program.errors %}
+                        <div class="filter-errors">
+                            {{ filter_form.program.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="{{ filter_form.date_from.id_for_label }}">
+                        Tanggal Mulai
+                    </label>
+
+                    {{ filter_form.date_from }}
+
+                    {% if filter_form.date_from.errors %}
+                        <div class="filter-errors">
+                            {{ filter_form.date_from.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="{{ filter_form.date_to.id_for_label }}">
+                        Tanggal Akhir
+                    </label>
+
+                    {{ filter_form.date_to }}
+
+                    {% if filter_form.date_to.errors %}
+                        <div class="filter-errors">
+                            {{ filter_form.date_to.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="filter-actions">
+
+                <button type="submit" class="btn btn-search">
+                    Terapkan Filter
+                </button>
+
+                <a href="{% url 'donations:list' %}" class="btn btn-reset">
+                    Reset Filter
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- DONATION TABLE -->
 
     <section class="table-card">
 
         <div class="table-header">
-            <h2>Riwayat Donasi</h2>
 
-            <form method="GET" class="search-form">
-                <input
-                    type="text"
-                    name="search"
-                    class="search-input"
-                    placeholder="Cari nama atau program..."
-                    value="{{ search }}"
-                >
+            <div>
+                <h2>Riwayat Donasi</h2>
 
-                <button type="submit" class="btn btn-search">
-                    Cari
-                </button>
+                <p class="table-count">
+                    {% if page_obj.paginator.count %}
+                        {{ page_obj.paginator.count }} transaksi ditemukan
+                    {% else %}
+                        Belum ada transaksi ditemukan
+                    {% endif %}
+                </p>
+            </div>
 
-                {% if search %}
-                    <a href="{% url 'donations:list' %}" class="btn btn-edit">
-                        Reset
-                    </a>
-                {% endif %}
-            </form>
         </div>
+
 
         <div class="table-wrapper">
 
             {% if donations %}
+
                 <table>
+
                     <thead>
+
                         <tr>
                             <th>No.</th>
                             <th>Donatur</th>
@@ -472,12 +929,20 @@
                             <th>Petugas</th>
                             <th>Aksi</th>
                         </tr>
+
                     </thead>
 
+
                     <tbody>
+
                         {% for donation in donations %}
+
                             <tr>
-                                <td>{{ forloop.counter }}</td>
+
+                                <td class="row-number">
+                                    {{ page_obj.start_index|add:forloop.counter0 }}
+                                </td>
+
 
                                 <td>
                                     <span class="donor-name">
@@ -485,19 +950,23 @@
                                     </span>
                                 </td>
 
+
                                 <td>
                                     <span class="program-name">
                                         {{ donation.program.name }}
                                     </span>
                                 </td>
 
+
                                 <td>
                                     {{ donation.donation_date|date:"d M Y" }}
                                 </td>
 
+
                                 <td>
                                     {{ donation.get_method_display }}
                                 </td>
+
 
                                 <td>
                                     <span class="amount">
@@ -505,17 +974,25 @@
                                     </span>
                                 </td>
 
+
                                 <td>
+
                                     {% if donation.status == "verified" %}
+
                                         <span class="status status-verified">
                                             Terverifikasi
                                         </span>
+
                                     {% else %}
+
                                         <span class="status status-received">
                                             Diterima
                                         </span>
+
                                     {% endif %}
+
                                 </td>
+
 
                                 <td>
                                     {% if donation.recorded_by %}
@@ -525,52 +1002,150 @@
                                     {% endif %}
                                 </td>
 
+
                                 <td>
+
                                     <div class="actions">
 
                                         {% if perms.donations.change_donation or user.is_superuser %}
+
                                             <a
                                                 href="{% url 'donations:update' donation.pk %}"
                                                 class="btn btn-edit"
                                             >
                                                 Edit
                                             </a>
+
                                         {% endif %}
 
+
                                         {% if perms.donations.delete_donation or user.is_superuser %}
+
                                             <a
                                                 href="{% url 'donations:delete' donation.pk %}"
                                                 class="btn btn-delete"
                                             >
                                                 Hapus
                                             </a>
+
                                         {% endif %}
 
                                     </div>
+
                                 </td>
+
                             </tr>
+
                         {% endfor %}
+
                     </tbody>
+
                 </table>
 
+
             {% else %}
+
                 <div class="empty-state">
+
                     <strong>Belum Ada Data Donasi</strong>
-                    {% if search %}
-                        Tidak ditemukan data yang sesuai dengan pencarian.
-                    {% else %}
-                        Data donasi yang dicatat akan muncul di halaman ini.
-                    {% endif %}
+
+                    Tidak ditemukan data donasi yang sesuai dengan filter.
+
                 </div>
+
             {% endif %}
 
         </div>
+
+
+        <!-- PAGINATION -->
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <div class="pagination-area">
+
+                <p class="pagination-info">
+
+                    Menampilkan
+                    {{ page_obj.start_index }}
+                    –
+                    {{ page_obj.end_index }}
+
+                    dari
+                    {{ page_obj.paginator.count }}
+                    transaksi
+
+                </p>
+
+
+                <nav class="pagination" aria-label="Navigasi halaman">
+
+                    {% if page_obj.has_previous %}
+
+                        <a
+                            class="page-link"
+                            href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}"
+                            aria-label="Halaman sebelumnya"
+                        >
+                            &laquo;
+                        </a>
+
+                    {% endif %}
+
+
+                    {% for num in page_obj.paginator.page_range %}
+
+                        {% if page_obj.number == num %}
+
+                            <span
+                                class="page-link active"
+                                aria-current="page"
+                            >
+                                {{ num }}
+                            </span>
+
+                        {% else %}
+
+                            <a
+                                class="page-link"
+                                href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ num }}"
+                            >
+                                {{ num }}
+                            </a>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+
+                    {% if page_obj.has_next %}
+
+                        <a
+                            class="page-link"
+                            href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}"
+                            aria-label="Halaman selanjutnya"
+                        >
+                            &raquo;
+                        </a>
+
+                    {% endif %}
+
+                </nav>
+
+            </div>
+
+        {% endif %}
+
+
     </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
-    © {% now "Y" %} Karang Taruna BHAKTI AKSARA. All Rights Reserved.
+    &copy; {% now "Y" %} Karang Taruna BHAKTI AKSARA. All Rights Reserved.
 </footer>
 
 </body>
