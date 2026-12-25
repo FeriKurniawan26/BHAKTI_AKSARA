@@ -1,6 +1,7 @@
-
 from django.urls import path
+
 from . import views
+
 
 app_name = "articles"
 
@@ -9,34 +10,34 @@ urlpatterns = [
     path(
         "",
         views.article_list,
-        name="list"
+        name="list",
     ),
 
     # Tambah artikel
     path(
         "tambah/",
         views.article_create,
-        name="create"
+        name="create",
     ),
 
     # Edit artikel
     path(
         "<slug:slug>/edit/",
         views.article_update,
-        name="update"
+        name="update",
     ),
 
     # Hapus artikel
     path(
         "<slug:slug>/hapus/",
         views.article_delete,
-        name="delete"
+        name="delete",
     ),
 
     # Detail artikel
     path(
         "<slug:slug>/",
         views.article_detail,
-        name="detail"
+        name="detail",
     ),
 ]
