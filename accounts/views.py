@@ -1,24 +1,25 @@
 
-from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
-from django.views.decorators.http import require_POST
+from dfrom django.shortcuts import render, redirectjango.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.db.models import Sum, Count
 
 from articles.models import Article
+from programs.models import Program, Activity
+from donations.models import Donation
+from gallery.models import Gallery
+from contacts.models import ContactMessage
+
 from .forms import RegisterForm
 
 
 def is_admin(user):
     """
     Memeriksa apakah pengguna memiliki hak Administrator.
-
-    Hanya pengguna dengan status staff atau superuser
-    yang dianggap sebagai administrator.
     """
-
     return user.is_authenticated and (
         user.is_staff or user.is_superuser
     )
@@ -27,9 +28,6 @@ def is_admin(user):
 def register_view(request):
     """
     Registrasi pengguna baru.
-
-    Semua akun yang mendaftar secara mandiri
-    otomatis menjadi pengguna biasa, bukan administrator.
     """
 
     if request.user.is_authenticated:
@@ -41,14 +39,12 @@ def register_view(request):
         if form.is_valid():
             user = form.save(commit=False)
 
-            # Pengamanan hak akses pengguna
             user.is_staff = False
             user.is_superuser = False
             user.is_active = True
 
             user.save()
 
-            # Login otomatis setelah registrasi
             login(request, user)
 
             messages.success(
@@ -107,7 +103,6 @@ def login_view(request):
                 f"Selamat datang, {user.username}!"
             )
 
-            # Validasi tujuan pengalihan
             if next_url and url_has_allowed_host_and_scheme(
                 url=next_url,
                 allowed_hosts={request.get_host()},
@@ -141,7 +136,7 @@ def login_view(request):
 @require_POST
 def logout_view(request):
     """
-    Logout hanya dapat dilakukan melalui metode POST.
+    Logout hanya melalui metode POST.
     """
 
     logout(request)
@@ -157,19 +152,17 @@ def logout_view(request):
 @login_required
 def dashboard_view(request):
     """
-    Dashboard pengguna BHAKTI AKSARA.
-
-    Administrator dapat melihat seluruh artikel.
-
-    Pengguna biasa hanya dapat melihat artikel
-    yang dibuat menggunakan akunnya sendiri.
+    Dashboard pengguna dan statistik administrator
+    BHAKTI AKSARA.
     """
 
     user = request.user
-
     admin_status = is_admin(user)
 
-    # Pengambilan data artikel berdasarkan hak akses
+    # ==========================================
+    # DATA ARTIKEL BERDASARKAN HAK AKSES
+    # ==========================================
+
     if admin_status:
 
         articles = Article.objects.select_related(
@@ -192,6 +185,115 @@ def dashboard_view(request):
         "total_articles": articles.count(),
         "is_admin": admin_status,
     }
+
+    # ==========================================
+    # STATISTIK ADMINISTRATOR
+    # ==========================================
+
+    if admin_status:
+
+        # --------------------------------------
+        # 1. STATISTIK ARTIKEL
+        # --------------------------------------
+
+        context.update({
+            "admin_total_articles": Article.objects.count(),
+
+            "published_articles": Article.objects.filter(
+                status="published"
+            ).count(),
+
+            "draft_articles": Article.objects.filter(
+                status="draft"
+            ).count(),
+        })
+
+        # --------------------------------------
+        # 2. STATISTIK PROGRAM
+        # --------------------------------------
+
+        context.update({
+            "total_programs": Program.objects.count(),
+
+            "planned_programs": Program.objects.filter(
+                status="planned"
+            ).count(),
+
+            "ongoing_programs": Program.objects.filter(
+                status="ongoing"
+            ).count(),
+
+            "completed_programs": Program.objects.filter(
+                status="completed"
+            ).count(),
+
+            "total_activities": Activity.objects.count(),
+        })
+
+        # --------------------------------------
+        # 3. STATISTIK DONASI
+        # --------------------------------------
+
+        donation_summary = Donation.objects.aggregate(
+            total_amount=Sum("amount"),
+            total_transactions=Count("id"),
+        )
+
+        context.update({
+            "total_donations": donation_summary["total_amount"] or 0,
+
+            "total_transactions": donation_summary[
+                "total_transactions"
+            ],
+
+            "verified_donations": Donation.objects.filter(
+                status="verified"
+            ).count(),
+
+            "received_donations": Donation.objects.filter(
+                status="received"
+            ).count(),
+        })
+
+        # --------------------------------------
+        # 4. STATISTIK GALERI
+        # --------------------------------------
+
+        context.update({
+            "total_gallery": Gallery.objects.count(),
+
+            "gallery_with_activity": Gallery.objects.filter(
+                activity__isnull=False
+            ).count(),
+
+            "latest_gallery": Gallery.objects.all()[:5],
+        })
+
+        # --------------------------------------
+        # 5. STATISTIK PESAN KONTAK
+        # --------------------------------------
+
+        context.update({
+            "total_messages": ContactMessage.objects.count(),
+
+            "unread_messages": ContactMessage.objects.filter(
+                is_read=False
+            ).count(),
+
+            "read_messages": ContactMessage.objects.filter(
+                is_read=True
+            ).count(),
+        })
+
+        # --------------------------------------
+        # 6. DATA TERBARU
+        # --------------------------------------
+
+        context.update({
+            "latest_programs": Program.objects.all()[:5],
+
+            "latest_messages": ContactMessage.objects.all()[:5],
+        })
 
     return render(
         request,
