@@ -1,14 +1,14 @@
-
 from functools import wraps
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.db.models import Q
+from django.core.paginator import Paginator
+from django.db.models import Q, Sum, Count
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .models import Donation
-from .forms import DonationForm
+from .forms import DonationForm, DonationFilterForm
 
 
 def permission_required(permission):
@@ -43,8 +43,8 @@ def permission_required(permission):
 @permission_required("donations.view_donation")
 def donation_list(request):
     """
-    Menampilkan seluruh data donasi.
-    Hanya pengguna dengan izin melihat donasi yang dapat mengaksesnya.
+    Menampilkan daftar donasi dengan pencarian,
+    filter, pagination, dan ringkasan transaksi.
     """
 
     donations = (
@@ -54,28 +54,95 @@ def donation_list(request):
         .order_by("-donation_date", "-created_at")
     )
 
-    # Pencarian berdasarkan nama donatur atau nama program
-    search = request.GET.get("search", "").strip()
+    filter_form = DonationFilterForm(request.GET or None)
 
-    if search:
-        donations = donations.filter(
-            Q(donor_name__icontains=search) |
-            Q(program__name__icontains=search)
-        )
+    # Terapkan filter hanya jika seluruh input valid.
+    if filter_form.is_bound:
 
-    # Menghitung jumlah transaksi
-    total_donations = donations.count()
+        if filter_form.is_valid():
 
-    # Menghitung total nominal donasi
-    total_amount = sum(
-        donation.amount for donation in donations
+            filters = filter_form.cleaned_data
+
+            search = filters.get("search")
+
+            if search:
+                donations = donations.filter(
+                    Q(donor_name__icontains=search)
+                    | Q(program__name__icontains=search)
+                )
+
+            method = filters.get("method")
+
+            if method:
+                donations = donations.filter(method=method)
+
+            status = filters.get("status")
+
+            if status:
+                donations = donations.filter(status=status)
+
+            program = filters.get("program")
+
+            if program:
+                donations = donations.filter(program=program)
+
+            date_from = filters.get("date_from")
+
+            if date_from:
+                donations = donations.filter(
+                    donation_date__gte=date_from
+                )
+
+            date_to = filters.get("date_to")
+
+            if date_to:
+                donations = donations.filter(
+                    donation_date__lte=date_to
+                )
+
+        else:
+            messages.warning(
+                request,
+                "Filter tidak valid. Periksa kembali pilihan filter Anda."
+            )
+
+    # Ringkasan dihitung langsung menggunakan database.
+    # Ringkasan mengikuti hasil pencarian dan filter.
+    summary = donations.aggregate(
+        total_donations=Count("pk"),
+        total_amount=Sum("amount"),
+        verified_donations=Count(
+            "pk",
+            filter=Q(status="verified")
+        ),
+        received_donations=Count(
+            "pk",
+            filter=Q(status="received")
+        ),
     )
 
+    # Pagination: 10 transaksi per halaman.
+    paginator = Paginator(donations, 10)
+
+    page_obj = paginator.get_page(
+        request.GET.get("page")
+    )
+
+    # Mempertahankan filter saat pengguna pindah halaman.
+    query_params = request.GET.copy()
+    query_params.pop("page", None)
+
     context = {
-        "donations": donations,
-        "search": search,
-        "total_donations": total_donations,
-        "total_amount": total_amount,
+        "donations": page_obj.object_list,
+        "page_obj": page_obj,
+        "filter_form": filter_form,
+        "search": filter_form["search"].value() or "",
+        "querystring": query_params.urlencode(),
+
+        "total_donations": summary["total_donations"],
+        "total_amount": summary["total_amount"] or 0,
+        "verified_donations": summary["verified_donations"],
+        "received_donations": summary["received_donations"],
     }
 
     return render(
@@ -89,18 +156,24 @@ def donation_list(request):
 def donation_create(request):
     """
     Menambahkan data donasi baru.
-    Petugas pencatat diambil otomatis dari akun yang login.
+    Petugas pencatat diambil otomatis dari akun login.
+    Status awal selalu Diterima.
     """
 
     if request.method == "POST":
+
         form = DonationForm(
             request.POST,
             request.FILES
         )
 
         if form.is_valid():
+
             donation = form.save(commit=False)
+
             donation.recorded_by = request.user
+
+            # Status awal menggunakan default model: received.
             donation.save()
 
             messages.success(
@@ -116,6 +189,7 @@ def donation_create(request):
         )
 
     else:
+
         form = DonationForm()
 
     return render(
@@ -133,21 +207,30 @@ def donation_create(request):
 def donation_update(request, pk):
     """
     Mengubah data donasi yang sudah tersimpan.
+    Pengubahan status memerlukan izin verifikasi khusus.
     """
 
     donation = get_object_or_404(
-        Donation,
+        Donation.objects.select_related("program"),
         pk=pk
     )
 
+    can_verify = (
+        request.user.is_superuser
+        or request.user.has_perm("donations.verify_donation")
+    )
+
     if request.method == "POST":
+
         form = DonationForm(
             request.POST,
             request.FILES,
-            instance=donation
+            instance=donation,
+            allow_status=can_verify
         )
 
         if form.is_valid():
+
             form.save()
 
             messages.success(
@@ -163,8 +246,10 @@ def donation_update(request, pk):
         )
 
     else:
+
         form = DonationForm(
-            instance=donation
+            instance=donation,
+            allow_status=can_verify
         )
 
     return render(
@@ -175,6 +260,7 @@ def donation_update(request, pk):
             "donation": donation,
             "page_title": "Edit Data Donasi",
             "button_text": "Simpan Perubahan",
+            "can_verify": can_verify,
         }
     )
 
@@ -186,11 +272,12 @@ def donation_delete(request, pk):
     """
 
     donation = get_object_or_404(
-        Donation,
+        Donation.objects.select_related("program"),
         pk=pk
     )
 
     if request.method == "POST":
+
         donation.delete()
 
         messages.success(
